@@ -1,0 +1,59 @@
+package dev.lfierro.thermaladapted.assets;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackSelectionConfig;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.server.packs.repository.FilePackResources;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Optional;
+
+public final class ExternalAssetPackRegistrar {
+    private static final Logger LOGGER = LoggerFactory.getLogger("ThermalAdapted/PackFinder");
+
+    private ExternalAssetPackRegistrar() {}
+
+    public static void onAddPackFinders(AddPackFindersEvent event) {
+        if (event.getPackType() != PackType.CLIENT_RESOURCES) {
+            return;
+        }
+
+        List<ExternalAssetLoader.MountedJar> jars = ExternalAssetLoader.scanAndValidate();
+        if (jars.isEmpty()) {
+            return;
+        }
+
+        event.addRepositorySource(consumer -> {
+            for (ExternalAssetLoader.MountedJar jar : jars) {
+                Path jarPath = jar.path();
+                String packId = "thermal_adapted_byoj_" + jar.matchedId();
+                Component title = Component.literal("Thermal Adapted BYOJ (" + jar.matchedId() + ")");
+
+                PackLocationInfo info = new PackLocationInfo(
+                        packId,
+                        title,
+                        PackSource.BUILT_IN,
+                        Optional.empty()
+                );
+
+                Pack.ResourcesSupplier supplier = new FilePackResources.FileResourcesSupplier(jarPath);
+                PackSelectionConfig selection = new PackSelectionConfig(true, Pack.Position.TOP, false);
+                Pack pack = Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES, selection);
+
+                if (pack != null) {
+                    consumer.accept(pack);
+                    LOGGER.info("Registered BYOJ client resource pack: {} -> {}", packId, jarPath.getFileName());
+                } else {
+                    LOGGER.warn("Skipped {} (missing/unreadable pack.mcmeta in 1.20.1 JAR)", jarPath.getFileName());
+                }
+            }
+        });
+    }
+}
