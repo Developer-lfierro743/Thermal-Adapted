@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "thermal_adapted:deepslate_cinnabar_ore",
+  "result": {
+    "id": "thermal_adapted:cinnabar"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

@@ -5,7 +5,15 @@
     "thermal_adapted:tin_ore",
     "thermal_adapted:lead_ore",
     "thermal_adapted:silver_ore",
-    "thermal_adapted:nickel_ore"
+    "thermal_adapted:nickel_ore",
+    "thermal_adapted:apatite_ore",
+    "thermal_adapted:cinnabar_ore",
+    "thermal_adapted:niter_ore",
+    "thermal_adapted:sulfur_ore",
+    "thermal_adapted:ruby_ore",
+    "thermal_adapted:sapphire_ore",
+    "thermal_adapted:oil_sand",
+    "thermal_adapted:oil_red_sand"
   ],
   "step": "underground_ores"
 }

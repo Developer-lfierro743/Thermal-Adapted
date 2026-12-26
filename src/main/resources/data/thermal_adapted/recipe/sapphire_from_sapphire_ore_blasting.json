@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "thermal_adapted:sapphire_ore",
+  "result": {
+    "id": "thermal_adapted:sapphire"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

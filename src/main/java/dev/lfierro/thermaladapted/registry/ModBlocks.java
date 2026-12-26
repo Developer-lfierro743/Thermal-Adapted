@@ -29,6 +29,7 @@ public final class ModBlocks {
             )
     );
 
+    // Metal Ores
     public static final DeferredBlock<Block> TIN_ORE = registerOre("tin_ore", 3.0f);
     public static final DeferredBlock<Block> DEEPSLATE_TIN_ORE = registerOre("deepslate_tin_ore", 4.5f);
     public static final DeferredBlock<Block> LEAD_ORE = registerOre("lead_ore", 3.0f);
@@ -38,8 +39,39 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> NICKEL_ORE = registerOre("nickel_ore", 3.0f);
     public static final DeferredBlock<Block> DEEPSLATE_NICKEL_ORE = registerOre("deepslate_nickel_ore", 4.5f);
 
+    // Mineral & Gem Ores
+    public static final DeferredBlock<Block> APATITE_ORE = registerOre("apatite_ore", 3.0f);
+    public static final DeferredBlock<Block> DEEPSLATE_APATITE_ORE = registerOre("deepslate_apatite_ore", 4.5f);
+    public static final DeferredBlock<Block> CINNABAR_ORE = registerOre("cinnabar_ore", 3.0f);
+    public static final DeferredBlock<Block> DEEPSLATE_CINNABAR_ORE = registerOre("deepslate_cinnabar_ore", 4.5f);
+    public static final DeferredBlock<Block> NITER_ORE = registerOre("niter_ore", 3.0f);
+    public static final DeferredBlock<Block> DEEPSLATE_NITER_ORE = registerOre("deepslate_niter_ore", 4.5f);
+    public static final DeferredBlock<Block> SULFUR_ORE = registerOre("sulfur_ore", 3.0f);
+    public static final DeferredBlock<Block> DEEPSLATE_SULFUR_ORE = registerOre("deepslate_sulfur_ore", 4.5f);
+    public static final DeferredBlock<Block> SULFUR_ORE_NETHERRACK = registerOre("sulfur_ore_netherrack", 2.0f);
+    public static final DeferredBlock<Block> RUBY_ORE = registerOre("ruby_ore", 3.0f);
+    public static final DeferredBlock<Block> DEEPSLATE_RUBY_ORE = registerOre("deepslate_ruby_ore", 4.5f);
+    public static final DeferredBlock<Block> SAPPHIRE_ORE = registerOre("sapphire_ore", 3.0f);
+    public static final DeferredBlock<Block> DEEPSLATE_SAPPHIRE_ORE = registerOre("deepslate_sapphire_ore", 4.5f);
+
+    // Oil Sands
+    public static final DeferredBlock<Block> OIL_SAND = registerSand("oil_sand");
+    public static final DeferredBlock<Block> OIL_RED_SAND = registerSand("oil_red_sand");
+
     private static DeferredBlock<Block> registerOre(String name, float strength) {
         return registerBlock(name, props -> new Block(props.strength(strength, 3.0f)));
+    }
+
+    private static DeferredBlock<Block> registerSand(String name) {
+        ResourceKey<Block> key = ResourceKey.create(
+                Registries.BLOCK,
+                Identifier.fromNamespaceAndPath(ThermalAdapted.MOD_ID, name)
+        );
+        return BLOCKS.register(name, () -> new Block(
+                BlockBehaviour.Properties.of()
+                        .setId(key)
+                        .strength(0.6f)
+        ));
     }
 
     private static DeferredBlock<Block> registerBlock(String name, Function<BlockBehaviour.Properties, Block> factory) {

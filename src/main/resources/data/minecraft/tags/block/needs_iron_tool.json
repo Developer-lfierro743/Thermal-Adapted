@@ -6,6 +6,12 @@
     "thermal_adapted:silver_ore",
     "thermal_adapted:deepslate_silver_ore",
     "thermal_adapted:nickel_ore",
-    "thermal_adapted:deepslate_nickel_ore"
+    "thermal_adapted:deepslate_nickel_ore",
+    "thermal_adapted:cinnabar_ore",
+    "thermal_adapted:deepslate_cinnabar_ore",
+    "thermal_adapted:ruby_ore",
+    "thermal_adapted:deepslate_ruby_ore",
+    "thermal_adapted:sapphire_ore",
+    "thermal_adapted:deepslate_sapphire_ore"
   ]
 }

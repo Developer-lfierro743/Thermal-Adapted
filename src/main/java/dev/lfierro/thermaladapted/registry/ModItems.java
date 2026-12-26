@@ -20,7 +20,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MACHINE_FRAME = ITEMS.registerSimpleBlockItem("machine_frame", ModBlocks.MACHINE_FRAME);
     public static final DeferredItem<BlockItem> REDSTONE_FURNACE = ITEMS.registerSimpleBlockItem("redstone_furnace", ModBlocks.REDSTONE_FURNACE);
 
-    // Ore BlockItems
+    // Metal Ores
     public static final DeferredItem<BlockItem> TIN_ORE = registerBlockItem("tin_ore", ModBlocks.TIN_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_TIN_ORE = registerBlockItem("deepslate_tin_ore", ModBlocks.DEEPSLATE_TIN_ORE);
     public static final DeferredItem<BlockItem> LEAD_ORE = registerBlockItem("lead_ore", ModBlocks.LEAD_ORE);
@@ -29,6 +29,23 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DEEPSLATE_SILVER_ORE = registerBlockItem("deepslate_silver_ore", ModBlocks.DEEPSLATE_SILVER_ORE);
     public static final DeferredItem<BlockItem> NICKEL_ORE = registerBlockItem("nickel_ore", ModBlocks.NICKEL_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_NICKEL_ORE = registerBlockItem("deepslate_nickel_ore", ModBlocks.DEEPSLATE_NICKEL_ORE);
+
+    // Mineral, Gem & Oil Sand Ores
+    public static final DeferredItem<BlockItem> APATITE_ORE = registerBlockItem("apatite_ore", ModBlocks.APATITE_ORE);
+    public static final DeferredItem<BlockItem> DEEPSLATE_APATITE_ORE = registerBlockItem("deepslate_apatite_ore", ModBlocks.DEEPSLATE_APATITE_ORE);
+    public static final DeferredItem<BlockItem> CINNABAR_ORE = registerBlockItem("cinnabar_ore", ModBlocks.CINNABAR_ORE);
+    public static final DeferredItem<BlockItem> DEEPSLATE_CINNABAR_ORE = registerBlockItem("deepslate_cinnabar_ore", ModBlocks.DEEPSLATE_CINNABAR_ORE);
+    public static final DeferredItem<BlockItem> NITER_ORE = registerBlockItem("niter_ore", ModBlocks.NITER_ORE);
+    public static final DeferredItem<BlockItem> DEEPSLATE_NITER_ORE = registerBlockItem("deepslate_niter_ore", ModBlocks.DEEPSLATE_NITER_ORE);
+    public static final DeferredItem<BlockItem> SULFUR_ORE = registerBlockItem("sulfur_ore", ModBlocks.SULFUR_ORE);
+    public static final DeferredItem<BlockItem> DEEPSLATE_SULFUR_ORE = registerBlockItem("deepslate_sulfur_ore", ModBlocks.DEEPSLATE_SULFUR_ORE);
+    public static final DeferredItem<BlockItem> SULFUR_ORE_NETHERRACK = registerBlockItem("sulfur_ore_netherrack", ModBlocks.SULFUR_ORE_NETHERRACK);
+    public static final DeferredItem<BlockItem> RUBY_ORE = registerBlockItem("ruby_ore", ModBlocks.RUBY_ORE);
+    public static final DeferredItem<BlockItem> DEEPSLATE_RUBY_ORE = registerBlockItem("deepslate_ruby_ore", ModBlocks.DEEPSLATE_RUBY_ORE);
+    public static final DeferredItem<BlockItem> SAPPHIRE_ORE = registerBlockItem("sapphire_ore", ModBlocks.SAPPHIRE_ORE);
+    public static final DeferredItem<BlockItem> DEEPSLATE_SAPPHIRE_ORE = registerBlockItem("deepslate_sapphire_ore", ModBlocks.DEEPSLATE_SAPPHIRE_ORE);
+    public static final DeferredItem<BlockItem> OIL_SAND = registerBlockItem("oil_sand", ModBlocks.OIL_SAND);
+    public static final DeferredItem<BlockItem> OIL_RED_SAND = registerBlockItem("oil_red_sand", ModBlocks.OIL_RED_SAND);
 
     // Core Components
     public static final DeferredItem<Item> RF_COIL = ITEMS.registerSimpleItem("rf_coil", Item.Properties::new);
@@ -45,7 +62,7 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_SILVER = registerSimple("raw_silver");
     public static final DeferredItem<Item> RAW_NICKEL = registerSimple("raw_nickel");
 
-    // Primary Metals (Ingots, Dusts, Gears)
+    // Primary Metals
     public static final DeferredItem<Item> TIN_INGOT = registerSimple("tin_ingot");
     public static final DeferredItem<Item> TIN_DUST = registerSimple("tin_dust");
     public static final DeferredItem<Item> TIN_GEAR = registerSimple("tin_gear");
@@ -62,7 +79,7 @@ public final class ModItems {
     public static final DeferredItem<Item> NICKEL_DUST = registerSimple("nickel_dust");
     public static final DeferredItem<Item> NICKEL_GEAR = registerSimple("nickel_gear");
 
-    // Starter Alloys (Bronze, Invar, Electrum, Constantan)
+    // Starter Alloys
     public static final DeferredItem<Item> BRONZE_INGOT = registerSimple("bronze_ingot");
     public static final DeferredItem<Item> BRONZE_DUST = registerSimple("bronze_dust");
     public static final DeferredItem<Item> BRONZE_GEAR = registerSimple("bronze_gear");
@@ -78,6 +95,24 @@ public final class ModItems {
     public static final DeferredItem<Item> CONSTANTAN_INGOT = registerSimple("constantan_ingot");
     public static final DeferredItem<Item> CONSTANTAN_DUST = registerSimple("constantan_dust");
     public static final DeferredItem<Item> CONSTANTAN_GEAR = registerSimple("constantan_gear");
+
+    // Minerals & Gems
+    public static final DeferredItem<Item> APATITE = registerSimple("apatite");
+    public static final DeferredItem<Item> APATITE_DUST = registerSimple("apatite_dust");
+    public static final DeferredItem<Item> CINNABAR = registerSimple("cinnabar");
+    public static final DeferredItem<Item> CINNABAR_DUST = registerSimple("cinnabar_dust");
+    public static final DeferredItem<Item> NITER = registerSimple("niter");
+    public static final DeferredItem<Item> NITER_DUST = registerSimple("niter_dust");
+    public static final DeferredItem<Item> SULFUR = registerSimple("sulfur");
+    public static final DeferredItem<Item> SULFUR_DUST = registerSimple("sulfur_dust");
+
+    public static final DeferredItem<Item> RUBY = registerSimple("ruby");
+    public static final DeferredItem<Item> RUBY_DUST = registerSimple("ruby_dust");
+    public static final DeferredItem<Item> RUBY_GEAR = registerSimple("ruby_gear");
+
+    public static final DeferredItem<Item> SAPPHIRE = registerSimple("sapphire");
+    public static final DeferredItem<Item> SAPPHIRE_DUST = registerSimple("sapphire_dust");
+    public static final DeferredItem<Item> SAPPHIRE_GEAR = registerSimple("sapphire_gear");
 
     private static DeferredItem<BlockItem> registerBlockItem(String name, DeferredBlock<?> block) {
         return ITEMS.registerSimpleBlockItem(name, block);

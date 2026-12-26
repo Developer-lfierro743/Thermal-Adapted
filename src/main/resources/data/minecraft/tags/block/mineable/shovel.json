@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "thermal_adapted:oil_sand",
+    "thermal_adapted:oil_red_sand"
+  ]
+}

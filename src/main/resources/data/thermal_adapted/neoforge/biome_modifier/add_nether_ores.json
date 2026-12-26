@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "thermal_adapted:sulfur_ore_netherrack"
+  ],
+  "step": "underground_ores"
+}

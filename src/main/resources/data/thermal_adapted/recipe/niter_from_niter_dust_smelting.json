@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "thermal_adapted:niter_dust",
+  "result": {
+    "id": "thermal_adapted:niter"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

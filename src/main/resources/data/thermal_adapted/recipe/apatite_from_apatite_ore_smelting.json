@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "thermal_adapted:apatite_ore",
+  "result": {
+    "id": "thermal_adapted:apatite"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

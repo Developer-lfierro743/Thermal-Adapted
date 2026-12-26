@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "thermal_adapted:ruby_dust",
+  "result": {
+    "id": "thermal_adapted:ruby"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

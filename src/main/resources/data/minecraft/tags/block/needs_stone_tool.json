@@ -2,6 +2,13 @@
   "replace": false,
   "values": [
     "thermal_adapted:tin_ore",
-    "thermal_adapted:deepslate_tin_ore"
+    "thermal_adapted:deepslate_tin_ore",
+    "thermal_adapted:apatite_ore",
+    "thermal_adapted:deepslate_apatite_ore",
+    "thermal_adapted:niter_ore",
+    "thermal_adapted:deepslate_niter_ore",
+    "thermal_adapted:sulfur_ore",
+    "thermal_adapted:deepslate_sulfur_ore",
+    "thermal_adapted:sulfur_ore_netherrack"
   ]
 }
