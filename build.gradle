@@ -25,7 +25,7 @@ repositories {
     mavenCentral()
     maven {
         name = 'Jareds maven'
-        url = 'https://blamejared.com'
+        url = 'https://mavenabout:sanitized'
     }
 }
 
