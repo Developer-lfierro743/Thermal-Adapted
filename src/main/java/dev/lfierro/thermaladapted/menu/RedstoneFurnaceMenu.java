@@ -1,4 +1,3 @@
-cat << 'EOF' > src/main/java/dev/lfierro/thermaladapted/menu/RedstoneFurnaceMenu.java
 package dev.lfierro.thermaladapted.menu;
 
 import dev.lfierro.thermaladapted.registry.ModMenuTypes;
@@ -120,4 +119,3 @@ public class RedstoneFurnaceMenu extends AbstractContainerMenu {
         return copied;
     }
 }
-EOF
