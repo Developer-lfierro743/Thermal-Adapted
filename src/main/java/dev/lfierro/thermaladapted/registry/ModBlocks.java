@@ -2,6 +2,7 @@ package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
 import dev.lfierro.thermaladapted.block.MachineFrameBlock;
+import dev.lfierro.thermaladapted.block.EnergyCellBlock;
 import dev.lfierro.thermaladapted.block.PulverizerBlock;
 import dev.lfierro.thermaladapted.block.RedstoneFurnaceBlock;
 import dev.lfierro.thermaladapted.block.StirlingDynamoBlock;
@@ -39,6 +40,15 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> PULVERIZER = registerBlock(
             "pulverizer",
             props -> new PulverizerBlock(props.lightLevel(state -> state.getValue(PulverizerBlock.LIT) ? 13 : 0))
+    );
+
+    public static final DeferredBlock<Block> ENERGY_CELL = registerBlock(
+            "energy_cell",
+            props -> new EnergyCellBlock(props.noOcclusion().lightLevel(state -> 4), false)
+    );
+    public static final DeferredBlock<Block> CREATIVE_ENERGY_CELL = registerBlock(
+            "creative_energy_cell",
+            props -> new EnergyCellBlock(props.noOcclusion().lightLevel(state -> 7), true)
     );
 
     // Metal Ores

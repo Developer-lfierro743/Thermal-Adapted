@@ -7,12 +7,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -75,21 +77,19 @@ public class StirlingDynamoBlockEntity extends ThermalMachineBlockEntity {
             be.setChanged();
         } else if (be.getEnergyStored() < CAPACITY_RF) {
             ItemStack fuel = be.items.get(0);
-            if (!fuel.isEmpty()) {
-                int burnTicks = fuel.getBurnTime(RecipeType.SMELTING, serverLevel.getServer().fuelValues());
-                if (burnTicks > 0) {
-                    be.burnTimeTotal = burnTicks;
-                    be.burnTimeRemaining = burnTicks;
-                    isLit = true;
-                    ItemStackTemplate remainderTemplate = fuel.getCraftingRemainder();
-                    ItemStack remainder = remainderTemplate != null ? remainderTemplate.create() : ItemStack.EMPTY;
-                    fuel.shrink(1);
-                    if (fuel.isEmpty() && !remainder.isEmpty()) {
-                        be.items.set(0, remainder);
-                    }
-                    be.insertEnergyInternal(Math.min(RF_PER_TICK, CAPACITY_RF - be.getEnergyStored()));
-                    be.setChanged();
+            int burnTicks = getBurnTicks(fuel);
+            if (burnTicks > 0) {
+                be.burnTimeTotal = burnTicks;
+                be.burnTimeRemaining = burnTicks;
+                isLit = true;
+                ItemStackTemplate remainderTemplate = fuel.getCraftingRemainder();
+                ItemStack remainder = remainderTemplate != null ? remainderTemplate.create() : ItemStack.EMPTY;
+                fuel.shrink(1);
+                if (fuel.isEmpty() && !remainder.isEmpty()) {
+                    be.items.set(0, remainder);
                 }
+                be.insertEnergyInternal(Math.min(RF_PER_TICK, CAPACITY_RF - be.getEnergyStored()));
+                be.setChanged();
             }
         }
 
@@ -99,6 +99,19 @@ public class StirlingDynamoBlockEntity extends ThermalMachineBlockEntity {
             level.setBlock(pos, state.setValue(StirlingDynamoBlock.LIT, isLit), Block.UPDATE_ALL);
             be.setChanged();
         }
+    }
+
+    private static int getBurnTicks(ItemStack stack) {
+        if (stack.isEmpty()) return 0;
+        Item item = stack.getItem();
+        if (item == Items.COAL_BLOCK) return 16_000;
+        if (item == Items.DRIED_KELP_BLOCK) return 4_000;
+        if (item == Items.BLAZE_ROD) return 2_400;
+        if (item == Items.COAL || item == Items.CHARCOAL) return 1_600;
+        if (stack.is(ItemTags.LOGS_THAT_BURN) || stack.is(ItemTags.PLANKS)) return 300;
+        if (stack.is(ItemTags.WOODEN_SLABS)) return 150;
+        if (item == Items.STICK || stack.is(ItemTags.SAPLINGS)) return 100;
+        return 0;
     }
 
     private void pushEnergyOutCoilFace(Level level, BlockPos pos, Direction coilFace) {
