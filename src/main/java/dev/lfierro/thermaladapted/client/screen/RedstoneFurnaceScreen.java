@@ -32,7 +32,7 @@ public class RedstoneFurnaceScreen extends AbstractContainerScreen<RedstoneFurna
 
         // 2. RF Energy Bar background + filled bar at (8, 16), size 16x42 on 32x64 sheet
         int barX = x + 8;
-        int barY = y + 16;
+        int barY = y + 10;
         int barW = 16;
         int barH = 42;
         graphics.blit(GuiPipeline.TEXTURED, ENERGY_TEX, barX, barY, 0.0f, 0.0f, barW, barH, 32, 64);
@@ -71,7 +71,7 @@ public class RedstoneFurnaceScreen extends AbstractContainerScreen<RedstoneFurna
         // RF Energy hover tooltip when hovering over (8..24, 16..58)
         int relX = graphics.mouseX() - this.leftPos;
         int relY = graphics.mouseY() - this.topPos;
-        if (relX >= 8 && relX <= 24 && relY >= 16 && relY <= 58) {
+        if (relX >= 8 && relX <= 24 && relY >= 10 relY >= 16 && relY <= 58relY >= 16 && relY <= 58 relY <= 52) {
             graphics.setTooltipForNextFrame(
                     this.font,
                     Component.literal(String.format("%,d / %,d RF", menu.getEnergyStored(), menu.getMaxEnergy())),
