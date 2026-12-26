@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "thermal_adapted:raw_nickel",
+  "result": {
+    "id": "thermal_adapted:nickel_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

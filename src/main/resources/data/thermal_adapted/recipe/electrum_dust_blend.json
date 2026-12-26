@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:gold_ingot",
+    "thermal_adapted:silver_ingot"
+  ],
+  "result": {
+    "id": "thermal_adapted:electrum_dust",
+    "count": 2
+  }
+}

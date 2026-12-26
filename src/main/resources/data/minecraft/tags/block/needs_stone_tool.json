@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "thermal_adapted:tin_ore",
+    "thermal_adapted:deepslate_tin_ore"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "thermal_adapted:machine_frame",
+    "thermal_adapted:redstone_furnace",
+    "thermal_adapted:tin_ore",
+    "thermal_adapted:deepslate_tin_ore",
+    "thermal_adapted:lead_ore",
+    "thermal_adapted:deepslate_lead_ore",
+    "thermal_adapted:silver_ore",
+    "thermal_adapted:deepslate_silver_ore",
+    "thermal_adapted:nickel_ore",
+    "thermal_adapted:deepslate_nickel_ore"
+  ]
+}

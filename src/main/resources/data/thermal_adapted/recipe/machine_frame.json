@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "GTG",
+    "IGI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "T": "thermal_adapted:tin_gear"
+  },
+  "result": {
+    "id": "thermal_adapted:machine_frame",
+    "count": 1
+  }
+}

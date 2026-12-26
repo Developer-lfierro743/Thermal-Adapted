@@ -17,9 +17,7 @@ public final class ModCreativeTabs {
                     .title(Component.translatable("itemGroup.thermal_adapted.main"))
                     .icon(() -> new ItemStack(ModItems.REDSTONE_FURNACE.get()))
                     .displayItems((parameters, output) -> {
-                        output.accept(ModItems.MACHINE_FRAME.get());
-                        output.accept(ModItems.REDSTONE_FURNACE.get());
-                        output.accept(ModItems.RF_COIL.get());
+                        ModItems.ITEMS.getEntries().forEach(entry -> output.accept(entry.get()));
                     })
                     .build());
 

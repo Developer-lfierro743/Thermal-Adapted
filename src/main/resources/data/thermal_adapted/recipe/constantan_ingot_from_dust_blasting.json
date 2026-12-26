@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "thermal_adapted:constantan_dust",
+  "result": {
+    "id": "thermal_adapted:constantan_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

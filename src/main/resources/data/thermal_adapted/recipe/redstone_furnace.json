@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "BFB",
+    "GCG"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "B": "minecraft:bricks",
+    "F": "thermal_adapted:machine_frame",
+    "G": "thermal_adapted:copper_gear",
+    "C": "thermal_adapted:rf_coil"
+  },
+  "result": {
+    "id": "thermal_adapted:redstone_furnace",
+    "count": 1
+  }
+}

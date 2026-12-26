@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "thermal_adapted:tin_ingot"
+  ],
+  "result": {
+    "id": "thermal_adapted:bronze_dust",
+    "count": 4
+  }
+}

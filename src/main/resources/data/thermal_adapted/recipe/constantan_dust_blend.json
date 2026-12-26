@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "thermal_adapted:nickel_ingot"
+  ],
+  "result": {
+    "id": "thermal_adapted:constantan_dust",
+    "count": 2
+  }
+}

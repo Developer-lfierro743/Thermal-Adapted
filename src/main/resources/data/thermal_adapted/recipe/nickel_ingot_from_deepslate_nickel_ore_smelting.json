@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "thermal_adapted:deepslate_nickel_ore",
+  "result": {
+    "id": "thermal_adapted:nickel_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}
