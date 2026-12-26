@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "IGI",
+    "IRI"
+  ],
+  "key": {
+    "C": "thermal_adapted:rf_coil",
+    "I": "thermal_adapted:bronze_ingot",
+    "G": "thermal_adapted:bronze_gear",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "thermal_adapted:compression_dynamo",
+    "count": 1
+  }
+}

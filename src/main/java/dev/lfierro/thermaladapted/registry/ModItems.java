@@ -23,6 +23,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> REDSTONE_FURNACE = ITEMS.registerSimpleBlockItem("redstone_furnace", ModBlocks.REDSTONE_FURNACE);
     public static final DeferredItem<BlockItem> PULVERIZER = ITEMS.registerSimpleBlockItem("pulverizer", ModBlocks.PULVERIZER);
     public static final DeferredItem<BlockItem> STIRLING_DYNAMO = ITEMS.registerSimpleBlockItem("stirling_dynamo", ModBlocks.STIRLING_DYNAMO);
+    public static final DeferredItem<BlockItem> MAGMATIC_DYNAMO = ITEMS.registerSimpleBlockItem("magmatic_dynamo", ModBlocks.MAGMATIC_DYNAMO);
+    public static final DeferredItem<BlockItem> COMPRESSION_DYNAMO = ITEMS.registerSimpleBlockItem("compression_dynamo", ModBlocks.COMPRESSION_DYNAMO);
+    public static final DeferredItem<BlockItem> NUMISMATIC_DYNAMO = ITEMS.registerSimpleBlockItem("numismatic_dynamo", ModBlocks.NUMISMATIC_DYNAMO);
+    public static final DeferredItem<BlockItem> LAPIDARY_DYNAMO = ITEMS.registerSimpleBlockItem("lapidary_dynamo", ModBlocks.LAPIDARY_DYNAMO);
+    public static final DeferredItem<BlockItem> DISENCHANTMENT_DYNAMO = ITEMS.registerSimpleBlockItem("disenchantment_dynamo", ModBlocks.DISENCHANTMENT_DYNAMO);
+    public static final DeferredItem<BlockItem> GOURMAND_DYNAMO = ITEMS.registerSimpleBlockItem("gourmand_dynamo", ModBlocks.GOURMAND_DYNAMO);
 
     // Metal Ores
     public static final DeferredItem<BlockItem> TIN_ORE = registerBlockItem("tin_ore", ModBlocks.TIN_ORE);

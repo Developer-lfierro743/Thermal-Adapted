@@ -7,6 +7,7 @@ import dev.lfierro.thermaladapted.block.EnergyCellBlock.CellTier;
 import dev.lfierro.thermaladapted.block.PulverizerBlock;
 import dev.lfierro.thermaladapted.block.RedstoneFurnaceBlock;
 import dev.lfierro.thermaladapted.block.StirlingDynamoBlock;
+import dev.lfierro.thermaladapted.block.StirlingDynamoBlock.DynamoType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -33,10 +34,13 @@ public final class ModBlocks {
             )
     );
 
-    public static final DeferredBlock<Block> STIRLING_DYNAMO = registerBlock(
-            "stirling_dynamo",
-            props -> new StirlingDynamoBlock(props.noOcclusion().lightLevel(state -> state.getValue(StirlingDynamoBlock.LIT) ? 13 : 0))
-    );
+    public static final DeferredBlock<Block> STIRLING_DYNAMO = registerDynamo(DynamoType.STIRLING);
+    public static final DeferredBlock<Block> MAGMATIC_DYNAMO = registerDynamo(DynamoType.MAGMATIC);
+    public static final DeferredBlock<Block> COMPRESSION_DYNAMO = registerDynamo(DynamoType.COMPRESSION);
+    public static final DeferredBlock<Block> NUMISMATIC_DYNAMO = registerDynamo(DynamoType.NUMISMATIC);
+    public static final DeferredBlock<Block> LAPIDARY_DYNAMO = registerDynamo(DynamoType.LAPIDARY);
+    public static final DeferredBlock<Block> DISENCHANTMENT_DYNAMO = registerDynamo(DynamoType.DISENCHANTMENT);
+    public static final DeferredBlock<Block> GOURMAND_DYNAMO = registerDynamo(DynamoType.GOURMAND);
 
     public static final DeferredBlock<Block> PULVERIZER = registerBlock(
             "pulverizer",
@@ -78,6 +82,10 @@ public final class ModBlocks {
     // Oil Sands
     public static final DeferredBlock<Block> OIL_SAND = registerSand("oil_sand");
     public static final DeferredBlock<Block> OIL_RED_SAND = registerSand("oil_red_sand");
+
+    private static DeferredBlock<Block> registerDynamo(DynamoType type) {
+        return registerBlock(type.id, props -> new StirlingDynamoBlock(props.noOcclusion().lightLevel(state -> state.getValue(StirlingDynamoBlock.LIT) ? 13 : 0), type));
+    }
 
     private static DeferredBlock<Block> registerCell(CellTier tier, int light) {
         return registerBlock(tier.id, props -> new EnergyCellBlock(props.noOcclusion().lightLevel(state -> light), tier));

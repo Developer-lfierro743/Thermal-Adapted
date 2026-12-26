@@ -80,5 +80,11 @@
   "block.thermal_adapted.hardened_energy_cell": "Hardened Redstone Flux Cell",
   "block.thermal_adapted.reinforced_energy_cell": "Reinforced Redstone Flux Cell",
   "block.thermal_adapted.signalum_energy_cell": "Signalum Redstone Flux Cell",
-  "block.thermal_adapted.resonant_energy_cell": "Resonant Redstone Flux Cell"
+  "block.thermal_adapted.resonant_energy_cell": "Resonant Redstone Flux Cell",
+  "block.thermal_adapted.magmatic_dynamo": "Magmatic Dynamo",
+  "block.thermal_adapted.compression_dynamo": "Compression Dynamo",
+  "block.thermal_adapted.numismatic_dynamo": "Numismatic Dynamo",
+  "block.thermal_adapted.lapidary_dynamo": "Lapidary Dynamo",
+  "block.thermal_adapted.disenchantment_dynamo": "Disenchantment Dynamo",
+  "block.thermal_adapted.gourmand_dynamo": "Gourmand Dynamo"
 }

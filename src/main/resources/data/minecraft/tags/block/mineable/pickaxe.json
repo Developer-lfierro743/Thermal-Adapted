@@ -29,6 +29,12 @@
     "thermal_adapted:hardened_energy_cell",
     "thermal_adapted:reinforced_energy_cell",
     "thermal_adapted:signalum_energy_cell",
-    "thermal_adapted:resonant_energy_cell"
+    "thermal_adapted:resonant_energy_cell",
+    "thermal_adapted:magmatic_dynamo",
+    "thermal_adapted:compression_dynamo",
+    "thermal_adapted:numismatic_dynamo",
+    "thermal_adapted:lapidary_dynamo",
+    "thermal_adapted:disenchantment_dynamo",
+    "thermal_adapted:gourmand_dynamo"
   ]
 }

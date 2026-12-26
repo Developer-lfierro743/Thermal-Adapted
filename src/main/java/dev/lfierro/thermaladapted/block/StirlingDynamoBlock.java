@@ -28,14 +28,45 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 public class StirlingDynamoBlock extends Block implements EntityBlock {
+    public enum DynamoType {
+        STIRLING("stirling_dynamo", 40_000, 40),
+        MAGMATIC("magmatic_dynamo", 60_000, 80),
+        COMPRESSION("compression_dynamo", 60_000, 80),
+        NUMISMATIC("numismatic_dynamo", 60_000, 80),
+        LAPIDARY("lapidary_dynamo", 60_000, 80),
+        DISENCHANTMENT("disenchantment_dynamo", 60_000, 80),
+        GOURMAND("gourmand_dynamo", 50_000, 60);
+
+        public final String id;
+        public final int capacityRf;
+        public final int rfPerTick;
+
+        DynamoType(String id, int capacityRf, int rfPerTick) {
+            this.id = id;
+            this.capacityRf = capacityRf;
+            this.rfPerTick = rfPerTick;
+        }
+    }
+
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
+    private final DynamoType dynamoType;
+
     public StirlingDynamoBlock(Properties properties) {
+        this(properties, DynamoType.STIRLING);
+    }
+
+    public StirlingDynamoBlock(Properties properties, DynamoType dynamoType) {
         super(properties);
+        this.dynamoType = dynamoType;
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.UP)
                 .setValue(LIT, false));
+    }
+
+    public DynamoType getDynamoType() {
+        return dynamoType;
     }
 
     @Override
@@ -79,7 +110,7 @@ public class StirlingDynamoBlock extends Block implements EntityBlock {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new StirlingDynamoBlockEntity(pos, state);
+        return new StirlingDynamoBlockEntity(pos, state, dynamoType);
     }
 
     @Override

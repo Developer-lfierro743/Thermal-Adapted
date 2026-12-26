@@ -27,7 +27,7 @@ public final class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StirlingDynamoBlockEntity>> STIRLING_DYNAMO =
             BLOCK_ENTITIES.register("stirling_dynamo", () ->
-                    new BlockEntityType<>(StirlingDynamoBlockEntity::new, ModBlocks.STIRLING_DYNAMO.get()));
+                    new BlockEntityType<>(StirlingDynamoBlockEntity::new, ModBlocks.STIRLING_DYNAMO.get(), ModBlocks.MAGMATIC_DYNAMO.get(), ModBlocks.COMPRESSION_DYNAMO.get(), ModBlocks.NUMISMATIC_DYNAMO.get(), ModBlocks.LAPIDARY_DYNAMO.get(), ModBlocks.DISENCHANTMENT_DYNAMO.get(), ModBlocks.GOURMAND_DYNAMO.get()));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyCellBlockEntity>> ENERGY_CELL =
             BLOCK_ENTITIES.register("energy_cell", () ->

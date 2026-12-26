@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "IGI",
+    "IRI"
+  ],
+  "key": {
+    "C": "thermal_adapted:rf_coil",
+    "I": "thermal_adapted:invar_ingot",
+    "G": "thermal_adapted:invar_gear",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "thermal_adapted:magmatic_dynamo",
+    "count": 1
+  }
+}

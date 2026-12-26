@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "IGI",
+    "IRI"
+  ],
+  "key": {
+    "C": "thermal_adapted:rf_coil",
+    "I": "thermal_adapted:constantan_ingot",
+    "G": "thermal_adapted:constantan_gear",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "thermal_adapted:numismatic_dynamo",
+    "count": 1
+  }
+}
