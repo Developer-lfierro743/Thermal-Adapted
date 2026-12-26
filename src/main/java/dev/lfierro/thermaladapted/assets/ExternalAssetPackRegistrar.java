@@ -2,6 +2,7 @@ package dev.lfierro.thermaladapted.assets;
 
 import net.minecraft.network.chat.Component;
 import dev.lfierro.thermaladapted.client.ByojAliasingPackResources;
+import dev.lfierro.thermaladapted.client.ByojSupplierProxy;
 import net.minecraft.server.packs.FilePackResources;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackLocationInfo;
@@ -46,8 +47,7 @@ public final class ExternalAssetPackRegistrar {
                 );
 
                 Pack.ResourcesSupplier delegateSupplier = new FilePackResources.FileResourcesSupplier(jarPath);
-                Pack.ResourcesSupplier supplier = (packLocationInfo, metadata) ->
-                        new ByojAliasingPackResources(delegateSupplier.openResources(packLocationInfo, metadata));
+                Pack.ResourcesSupplier supplier = ByojSupplierProxy.wrap(delegateSupplier);
                 PackSelectionConfig selection = new PackSelectionConfig(true, Pack.Position.TOP, false);
                 Pack pack = Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES, selection);
 
