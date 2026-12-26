@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "GCG",
+    " M "
+  ],
+  "key": {
+    "M": "thermal_adapted:ruby",
+    "G": "thermal_adapted:ruby_gear",
+    "C": "thermal_adapted:reinforced_energy_cell"
+  },
+  "result": {
+    "id": "thermal_adapted:signalum_energy_cell",
+    "count": 1
+  }
+}

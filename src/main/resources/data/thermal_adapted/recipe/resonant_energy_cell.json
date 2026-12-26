@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "GCG",
+    " M "
+  ],
+  "key": {
+    "M": "thermal_adapted:sapphire",
+    "G": "thermal_adapted:sapphire_gear",
+    "C": "thermal_adapted:signalum_energy_cell"
+  },
+  "result": {
+    "id": "thermal_adapted:resonant_energy_cell",
+    "count": 1
+  }
+}

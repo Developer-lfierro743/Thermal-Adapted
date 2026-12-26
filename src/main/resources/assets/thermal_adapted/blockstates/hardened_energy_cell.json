@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "thermal_adapted:block/hardened_energy_cell"
+    }
+  }
+}

@@ -76,5 +76,9 @@
   "block.thermal_adapted.stirling_dynamo": "Stirling Dynamo",
   "block.thermal_adapted.pulverizer": "Pulverizer",
   "item.thermal_adapted.wrench": "Crescent Hammer",
-  "item.thermal_adapted.flux_capacitor": "Flux Capacitor"
+  "item.thermal_adapted.flux_capacitor": "Flux Capacitor",
+  "block.thermal_adapted.hardened_energy_cell": "Hardened Redstone Flux Cell",
+  "block.thermal_adapted.reinforced_energy_cell": "Reinforced Redstone Flux Cell",
+  "block.thermal_adapted.signalum_energy_cell": "Signalum Redstone Flux Cell",
+  "block.thermal_adapted.resonant_energy_cell": "Resonant Redstone Flux Cell"
 }

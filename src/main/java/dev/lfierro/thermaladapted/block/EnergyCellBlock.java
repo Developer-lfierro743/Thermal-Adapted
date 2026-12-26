@@ -20,15 +20,36 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 public class EnergyCellBlock extends Block implements EntityBlock {
-    private final boolean creative;
+    public enum CellTier {
+        BASIC("energy_cell", 1_000_000, 5_000, false),
+        HARDENED("hardened_energy_cell", 4_000_000, 20_000, false),
+        REINFORCED("reinforced_energy_cell", 9_000_000, 45_000, false),
+        SIGNALUM("signalum_energy_cell", 16_000_000, 80_000, false),
+        RESONANT("resonant_energy_cell", 25_000_000, 125_000, false),
+        CREATIVE("creative_energy_cell", 1_000_000, 100_000, true);
 
-    public EnergyCellBlock(Properties properties, boolean creative) {
-        super(properties);
-        this.creative = creative;
+        public final String id;
+        public final int capacityRf;
+        public final int maxTransferRf;
+        public final boolean creative;
+
+        CellTier(String id, int capacityRf, int maxTransferRf, boolean creative) {
+            this.id = id;
+            this.capacityRf = capacityRf;
+            this.maxTransferRf = maxTransferRf;
+            this.creative = creative;
+        }
     }
 
-    public boolean isCreative() {
-        return creative;
+    private final CellTier tier;
+
+    public EnergyCellBlock(Properties properties, CellTier tier) {
+        super(properties);
+        this.tier = tier;
+    }
+
+    public CellTier getTier() {
+        return tier;
     }
 
     @Override
@@ -50,7 +71,7 @@ public class EnergyCellBlock extends Block implements EntityBlock {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new EnergyCellBlockEntity(pos, state, creative);
+        return new EnergyCellBlockEntity(pos, state, tier);
     }
 
     @Override

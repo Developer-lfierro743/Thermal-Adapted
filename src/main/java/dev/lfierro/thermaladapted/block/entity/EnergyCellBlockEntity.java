@@ -1,6 +1,7 @@
 package dev.lfierro.thermaladapted.block.entity;
 
 import dev.lfierro.thermaladapted.block.EnergyCellBlock;
+import dev.lfierro.thermaladapted.block.EnergyCellBlock.CellTier;
 import dev.lfierro.thermaladapted.menu.EnergyCellMenu;
 import dev.lfierro.thermaladapted.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -9,38 +10,27 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 public class EnergyCellBlockEntity extends ThermalMachineBlockEntity {
-    public static final int CAPACITY_RF = 1_000_000;
-    public static final int MAX_TRANSFER_RF = 5_000;
-
-    private boolean creative;
+    private final CellTier tier;
 
     private final ContainerData dataAccess = new ContainerData() {
         @Override
         public int get(int index) {
             return switch (index) {
-                case 0 -> creative ? CAPACITY_RF : getEnergyStored();
-                case 1 -> CAPACITY_RF;
-                case 2 -> creative ? 1 : 0;
+                case 0 -> tier.creative ? tier.capacityRf : getEnergyStored();
+                case 1 -> tier.capacityRf;
+                case 2 -> tier.creative ? 1 : 0;
                 default -> 0;
             };
         }
 
         @Override
-        public void set(int index, int value) {
-            if (index == 2) creative = (value == 1);
-        }
+        public void set(int index, int value) {}
 
         @Override
         public int getCount() {
@@ -49,73 +39,36 @@ public class EnergyCellBlockEntity extends ThermalMachineBlockEntity {
     };
 
     public EnergyCellBlockEntity(BlockPos pos, BlockState state) {
-        this(pos, state, state.getBlock() instanceof EnergyCellBlock cell && cell.isCreative());
+        this(pos, state, state.getBlock() instanceof EnergyCellBlock cell ? cell.getTier() : CellTier.BASIC);
     }
 
-    public EnergyCellBlockEntity(BlockPos pos, BlockState state, boolean creative) {
-        super(ModBlockEntities.ENERGY_CELL.get(), pos, state, 2, CAPACITY_RF, MAX_TRANSFER_RF, MAX_TRANSFER_RF);
-        this.creative = creative;
-        if (creative) {
-            insertEnergyInternal(CAPACITY_RF);
+    public EnergyCellBlockEntity(BlockPos pos, BlockState state, CellTier tier) {
+        super(ModBlockEntities.ENERGY_CELL.get(), pos, state, 0, tier.capacityRf, tier.maxTransferRf, tier.maxTransferRf);
+        this.tier = tier;
+        if (tier.creative) {
+            insertEnergyInternal(tier.capacityRf);
         }
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, EnergyCellBlockEntity be) {
         if (!(level instanceof ServerLevel)) return;
 
-        if (be.creative) {
-            int missing = CAPACITY_RF - be.getEnergyStored();
-            if (missing > 0) {
-                be.insertEnergyInternal(missing);
-            }
+        if (be.tier.creative) {
+            int missing = be.tier.capacityRf - be.getEnergyStored();
+            if (missing > 0) be.insertEnergyInternal(missing);
         }
 
-        // Slot 0: Charge an RF item (such as Flux Capacitor / Fluxbore)
-        be.chargeItemSlot(0, MAX_TRANSFER_RF);
+        be.pushEnergyToNeighbors(level, pos, be.tier.maxTransferRf);
 
-        // Slot 1: Discharge an RF item into this cell
-        if (!be.creative) {
-            be.dischargeCapacitorSlot(1, MAX_TRANSFER_RF);
-        }
-
-        // Push RF out to adjacent machines
-        be.pushEnergyToNeighbors(level, pos, MAX_TRANSFER_RF);
-
-        if (be.creative) {
-            int missing = CAPACITY_RF - be.getEnergyStored();
-            if (missing > 0) {
-                be.insertEnergyInternal(missing);
-            }
-        }
-    }
-
-    private void chargeItemSlot(int slotIndex, int maxTransfer) {
-        int available = Math.min(maxTransfer, getEnergyStored());
-        if (available <= 0) return;
-
-        ItemStack stack = items.get(slotIndex);
-        if (stack.isEmpty()) return;
-
-        EnergyHandler itemEnergy = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forHandlerIndex(VanillaContainerWrapper.of(this), slotIndex));
-        if (itemEnergy == null) return;
-
-        try (Transaction tx = Transaction.openRoot()) {
-            int accepted = itemEnergy.insert(available, tx);
-            if (accepted > 0) {
-                int extracted = creative ? accepted : energyHandler.extract(accepted, tx);
-                if (extracted == accepted) {
-                    tx.commit();
-                    setChanged();
-                }
-            }
+        if (be.tier.creative) {
+            int missing = be.tier.capacityRf - be.getEnergyStored();
+            if (missing > 0) be.insertEnergyInternal(missing);
         }
     }
 
     @Override
     protected Component getDefaultName() {
-        return Component.translatable(creative
-                ? "block.thermal_adapted.creative_energy_cell"
-                : "block.thermal_adapted.energy_cell");
+        return Component.translatable("block.thermal_adapted." + tier.id);
     }
 
     @Override
@@ -127,9 +80,8 @@ public class EnergyCellBlockEntity extends ThermalMachineBlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         loadMachineData(input);
-        this.creative = input.getIntOr("Creative", this.creative ? 1 : 0) == 1;
-        if (this.creative) {
-            insertEnergyInternal(CAPACITY_RF - getEnergyStored());
+        if (this.tier.creative) {
+            insertEnergyInternal(this.tier.capacityRf - getEnergyStored());
         }
     }
 
@@ -137,6 +89,5 @@ public class EnergyCellBlockEntity extends ThermalMachineBlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         saveMachineData(output);
-        output.putInt("Creative", this.creative ? 1 : 0);
     }
 }

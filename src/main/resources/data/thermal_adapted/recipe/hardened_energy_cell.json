@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "GCG",
+    " M "
+  ],
+  "key": {
+    "M": "thermal_adapted:invar_ingot",
+    "G": "thermal_adapted:invar_gear",
+    "C": "thermal_adapted:energy_cell"
+  },
+  "result": {
+    "id": "thermal_adapted:hardened_energy_cell",
+    "count": 1
+  }
+}

@@ -25,6 +25,10 @@
     "thermal_adapted:deepslate_sapphire_ore",
     "thermal_adapted:sulfur_ore_netherrack",
     "thermal_adapted:stirling_dynamo",
-    "thermal_adapted:pulverizer"
+    "thermal_adapted:pulverizer",
+    "thermal_adapted:hardened_energy_cell",
+    "thermal_adapted:reinforced_energy_cell",
+    "thermal_adapted:signalum_energy_cell",
+    "thermal_adapted:resonant_energy_cell"
   ]
 }

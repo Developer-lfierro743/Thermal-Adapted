@@ -31,7 +31,7 @@ public final class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyCellBlockEntity>> ENERGY_CELL =
             BLOCK_ENTITIES.register("energy_cell", () ->
-                    new BlockEntityType<>(EnergyCellBlockEntity::new, ModBlocks.ENERGY_CELL.get(), ModBlocks.CREATIVE_ENERGY_CELL.get()));
+                    new BlockEntityType<>(EnergyCellBlockEntity::new, ModBlocks.ENERGY_CELL.get(), ModBlocks.HARDENED_ENERGY_CELL.get(), ModBlocks.REINFORCED_ENERGY_CELL.get(), ModBlocks.SIGNALUM_ENERGY_CELL.get(), ModBlocks.RESONANT_ENERGY_CELL.get(), ModBlocks.CREATIVE_ENERGY_CELL.get()));
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, REDSTONE_FURNACE.get(), (be, side) -> be.getEnergyHandler());

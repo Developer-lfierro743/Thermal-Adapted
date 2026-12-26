@@ -3,6 +3,7 @@ package dev.lfierro.thermaladapted.registry;
 import dev.lfierro.thermaladapted.ThermalAdapted;
 import dev.lfierro.thermaladapted.block.MachineFrameBlock;
 import dev.lfierro.thermaladapted.block.EnergyCellBlock;
+import dev.lfierro.thermaladapted.block.EnergyCellBlock.CellTier;
 import dev.lfierro.thermaladapted.block.PulverizerBlock;
 import dev.lfierro.thermaladapted.block.RedstoneFurnaceBlock;
 import dev.lfierro.thermaladapted.block.StirlingDynamoBlock;
@@ -42,14 +43,12 @@ public final class ModBlocks {
             props -> new PulverizerBlock(props.lightLevel(state -> state.getValue(PulverizerBlock.LIT) ? 13 : 0))
     );
 
-    public static final DeferredBlock<Block> ENERGY_CELL = registerBlock(
-            "energy_cell",
-            props -> new EnergyCellBlock(props.noOcclusion().lightLevel(state -> 4), false)
-    );
-    public static final DeferredBlock<Block> CREATIVE_ENERGY_CELL = registerBlock(
-            "creative_energy_cell",
-            props -> new EnergyCellBlock(props.noOcclusion().lightLevel(state -> 7), true)
-    );
+    public static final DeferredBlock<Block> ENERGY_CELL = registerCell(CellTier.BASIC, 4);
+    public static final DeferredBlock<Block> HARDENED_ENERGY_CELL = registerCell(CellTier.HARDENED, 5);
+    public static final DeferredBlock<Block> REINFORCED_ENERGY_CELL = registerCell(CellTier.REINFORCED, 6);
+    public static final DeferredBlock<Block> SIGNALUM_ENERGY_CELL = registerCell(CellTier.SIGNALUM, 7);
+    public static final DeferredBlock<Block> RESONANT_ENERGY_CELL = registerCell(CellTier.RESONANT, 8);
+    public static final DeferredBlock<Block> CREATIVE_ENERGY_CELL = registerCell(CellTier.CREATIVE, 8);
 
     // Metal Ores
     public static final DeferredBlock<Block> TIN_ORE = registerOre("tin_ore", 3.0f);
@@ -79,6 +78,10 @@ public final class ModBlocks {
     // Oil Sands
     public static final DeferredBlock<Block> OIL_SAND = registerSand("oil_sand");
     public static final DeferredBlock<Block> OIL_RED_SAND = registerSand("oil_red_sand");
+
+    private static DeferredBlock<Block> registerCell(CellTier tier, int light) {
+        return registerBlock(tier.id, props -> new EnergyCellBlock(props.noOcclusion().lightLevel(state -> light), tier));
+    }
 
     private static DeferredBlock<Block> registerOre(String name, float strength) {
         return registerBlock(name, props -> new Block(props.strength(strength, 3.0f)));
