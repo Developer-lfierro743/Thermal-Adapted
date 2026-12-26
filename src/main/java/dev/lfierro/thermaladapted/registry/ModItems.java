@@ -22,7 +22,7 @@ public final class ModItems {
 
     public static final DeferredItem<Item> RF_COIL = ITEMS.registerSimpleItem(
             "rf_coil",
-            new Item.Properties()
+            Item.Properties::new
     );
 
     private ModItems() {}
