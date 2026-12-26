@@ -1,11 +1,13 @@
 package dev.lfierro.thermaladapted.client;
 
+import java.io.InputStream;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
+import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.resources.IoSupplier;
 import org.jetbrains.annotations.Nullable;
 
@@ -26,20 +28,20 @@ public final class ByojAliasingPackResources implements PackResources {
     }
 
     @Override
-    public @Nullable IoSupplier<java.io.InputStream> getRootResource(String... path) {
+    public @Nullable IoSupplier<InputStream> getRootResource(String... path) {
         return delegate.getRootResource(path);
     }
 
     @Override
-    public @Nullable IoSupplier<java.io.InputStream> getResource(PackType type, ResourceLocation location) {
-        IoSupplier<java.io.InputStream> direct = delegate.getResource(type, location);
+    public @Nullable IoSupplier<InputStream> getResource(PackType type, Identifier location) {
+        IoSupplier<InputStream> direct = delegate.getResource(type, location);
         if (direct != null) {
             return direct;
         }
         if (type == PackType.CLIENT_RESOURCES && "thermal".equals(location.getNamespace())) {
             String aliasPath = SPRITE_ALIASES.get(location.getPath());
             if (aliasPath != null) {
-                ResourceLocation aliased = ResourceLocation.fromNamespaceAndPath("thermal", aliasPath);
+                Identifier aliased = Identifier.fromNamespaceAndPath("thermal", aliasPath);
                 return delegate.getResource(type, aliased);
             }
         }
@@ -57,8 +59,13 @@ public final class ByojAliasingPackResources implements PackResources {
     }
 
     @Override
-    public <T> @Nullable T getMetadataSection(MetadataSectionSerializer<T> serializer) {
+    public <T> @Nullable T getMetadataSection(MetadataSectionType<T> serializer) {
         return delegate.getMetadataSection(serializer);
+    }
+
+    @Override
+    public PackLocationInfo location() {
+        return delegate.location();
     }
 
     @Override

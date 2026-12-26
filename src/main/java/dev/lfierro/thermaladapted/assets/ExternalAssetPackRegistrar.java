@@ -46,17 +46,8 @@ public final class ExternalAssetPackRegistrar {
                 );
 
                 Pack.ResourcesSupplier delegateSupplier = new FilePackResources.FileResourcesSupplier(jarPath);
-                Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier() {
-                    @Override
-                    public PackResources openPrimary(PackLocationInfo packLocationInfo) {
-                        return new ByojAliasingPackResources(delegateSupplier.openPrimary(packLocationInfo));
-                    }
-
-                    @Override
-                    public PackResources openFull(PackLocationInfo packLocationInfo, Pack.Metadata metadata) {
-                        return new ByojAliasingPackResources(delegateSupplier.openFull(packLocationInfo, metadata));
-                    }
-                };
+                Pack.ResourcesSupplier supplier = (packLocationInfo, metadata) ->
+                        new ByojAliasingPackResources(delegateSupplier.openResources(packLocationInfo, metadata));
                 PackSelectionConfig selection = new PackSelectionConfig(true, Pack.Position.TOP, false);
                 Pack pack = Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES, selection);
 
