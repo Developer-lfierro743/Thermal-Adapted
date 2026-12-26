@@ -71,7 +71,7 @@ public class RedstoneFurnaceScreen extends AbstractContainerScreen<RedstoneFurna
         // RF Energy hover tooltip when hovering over (8..24, 16..58)
         int relX = graphics.mouseX() - this.leftPos;
         int relY = graphics.mouseY() - this.topPos;
-        if (relX >= 8 && relX <= 24 && relY >= 10 relY >= 16 && relY <= 58relY >= 16 && relY <= 58 relY <= 52) {
+        if (relX >= 8 && relX <= 24 && relY >= 16 && relY <= 58) {
             graphics.setTooltipForNextFrame(
                     this.font,
                     Component.literal(String.format("%,d / %,d RF", menu.getEnergyStored(), menu.getMaxEnergy())),
