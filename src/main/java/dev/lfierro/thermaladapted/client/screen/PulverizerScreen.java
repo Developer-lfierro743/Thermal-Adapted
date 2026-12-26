@@ -10,26 +10,11 @@ public class PulverizerScreen extends ThermalMachineScreen<PulverizerMenu> {
             Identifier.fromNamespaceAndPath("thermal", "textures/gui/container/pulverizer.png");
 
     public PulverizerScreen(PulverizerMenu menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, title, BACKGROUND_TEX, 8, 8, 79, 34);
+        super(menu, playerInventory, title, BACKGROUND_TEX, 8, 8, 72, 35);
     }
 
-    @Override
-    protected int getEnergyStored() {
-        return menu.getEnergyStored();
-    }
-
-    @Override
-    protected int getMaxEnergy() {
-        return menu.getMaxEnergy();
-    }
-
-    @Override
-    protected int getProgress() {
-        return menu.getProgress();
-    }
-
-    @Override
-    protected int getMaxProgress() {
-        return menu.getMaxProgress();
-    }
+    @Override protected int getEnergyStored() { return menu.getEnergyStored(); }
+    @Override protected int getMaxEnergy() { return menu.getMaxEnergy(); }
+    @Override protected int getProgress() { return menu.getProgress(); }
+    @Override protected int getMaxProgress() { return menu.getMaxProgress(); }
 }

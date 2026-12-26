@@ -10,26 +10,12 @@ public class EnergyCellScreen extends ThermalMachineScreen<EnergyCellMenu> {
             Identifier.fromNamespaceAndPath("thermal", "textures/gui/container/energy_cell.png");
 
     public EnergyCellScreen(EnergyCellMenu menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, title, BACKGROUND_TEX, 8, 18, -1, -1);
+        super(menu, playerInventory, title, BACKGROUND_TEX, 80, 12, -1, -1);
+        this.titleLabelX = 8;
     }
 
-    @Override
-    protected int getEnergyStored() {
-        return menu.getEnergyStored();
-    }
-
-    @Override
-    protected int getMaxEnergy() {
-        return menu.getMaxEnergy();
-    }
-
-    @Override
-    protected int getProgress() {
-        return 0;
-    }
-
-    @Override
-    protected int getMaxProgress() {
-        return 1;
-    }
+    @Override protected int getEnergyStored() { return menu.getEnergyStored(); }
+    @Override protected int getMaxEnergy() { return menu.getMaxEnergy(); }
+    @Override protected int getProgress() { return 0; }
+    @Override protected int getMaxProgress() { return 1; }
 }

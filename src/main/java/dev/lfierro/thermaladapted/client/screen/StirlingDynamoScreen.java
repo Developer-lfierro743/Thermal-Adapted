@@ -14,36 +14,21 @@ public class StirlingDynamoScreen extends ThermalMachineScreen<StirlingDynamoMen
             Identifier.fromNamespaceAndPath("cofh_core", "textures/gui/elements/scale_flame.png");
 
     public StirlingDynamoScreen(StirlingDynamoMenu menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, title, BACKGROUND_TEX, 80, 18, -1, -1);
+        super(menu, playerInventory, title, BACKGROUND_TEX, 116, 18, -1, -1);
+        this.titleLabelX = 8;
     }
 
-    @Override
-    protected int getEnergyStored() {
-        return menu.getEnergyStored();
-    }
-
-    @Override
-    protected int getMaxEnergy() {
-        return menu.getMaxEnergy();
-    }
-
-    @Override
-    protected int getProgress() {
-        return menu.getBurnTimeRemaining();
-    }
-
-    @Override
-    protected int getMaxProgress() {
-        return menu.getBurnTimeTotal();
-    }
+    @Override protected int getEnergyStored() { return menu.getEnergyStored(); }
+    @Override protected int getMaxEnergy() { return menu.getMaxEnergy(); }
+    @Override protected int getProgress() { return menu.getBurnTimeRemaining(); }
+    @Override protected int getMaxProgress() { return menu.getBurnTimeTotal(); }
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);
 
-        // Burn flame indicator at (44, 54), size 16x16 on 32x16 sheet
-        int flameX = this.leftPos + 44;
-        int flameY = this.topPos + 54;
+        int flameX = this.leftPos + 80;
+        int flameY = this.topPos + 35;
         graphics.blit(GuiPipeline.TEXTURED, FLAME_TEX, flameX, flameY, 0.0f, 0.0f, 16, 16, 32, 16);
 
         int rem = menu.getBurnTimeRemaining();

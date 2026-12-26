@@ -54,7 +54,7 @@ public class ThermalAdaptedJeiPlugin implements IModPlugin {
         for (var area : ThermalJeiRegistry.getClickAreas()) {
             registration.addRecipeClickArea(area.screenClass(), area.x(), area.y(), area.width(), area.height(), resolveType(area.kind()));
         }
-        registration.addRecipeClickArea(PulverizerScreen.class, 79, 34, 24, 16, PulverizerJeiCategory.RECIPE_TYPE);
+        registration.addRecipeClickArea(PulverizerScreen.class, 72, 35, 24, 16, PulverizerJeiCategory.RECIPE_TYPE);
     }
 
     private static IRecipeType<?> resolveType(ThermalJeiRegistry.VanillaRecipeKind kind) {
