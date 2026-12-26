@@ -1,5 +1,4 @@
 {
-  "itemGroup.thermal_adapted.main": "Thermal Adapted",
   "block.thermal_adapted.machine_frame": "Machine Frame",
   "block.thermal_adapted.redstone_furnace": "Redstone Furnace",
   "item.thermal_adapted.rf_coil": "Redstone Flux Coil",
@@ -71,5 +70,7 @@
   "item.thermal_adapted.ruby_gear": "Ruby Gear",
   "item.thermal_adapted.sapphire": "Sapphire",
   "item.thermal_adapted.sapphire_dust": "Sapphire Dust",
-  "item.thermal_adapted.sapphire_gear": "Sapphire Gear"
+  "item.thermal_adapted.sapphire_gear": "Sapphire Gear",
+  "itemGroup.thermal_adapted.foundation": "Thermal Foundation",
+  "itemGroup.thermal_adapted.expansion": "Thermal Expansion"
 }
