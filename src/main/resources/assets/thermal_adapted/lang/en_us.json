@@ -1,0 +1,6 @@
+{
+  "itemGroup.thermal_adapted.main": "Thermal Adapted",
+  "block.thermal_adapted.machine_frame": "Machine Frame",
+  "block.thermal_adapted.redstone_furnace": "Redstone Furnace",
+  "item.thermal_adapted.rf_coil": "RF Coil"
+}
