@@ -2,6 +2,7 @@ package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
 import dev.lfierro.thermaladapted.block.MachineFrameBlock;
+import dev.lfierro.thermaladapted.block.PulverizerBlock;
 import dev.lfierro.thermaladapted.block.RedstoneFurnaceBlock;
 import dev.lfierro.thermaladapted.block.StirlingDynamoBlock;
 import net.minecraft.core.registries.Registries;
@@ -33,6 +34,11 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> STIRLING_DYNAMO = registerBlock(
             "stirling_dynamo",
             props -> new StirlingDynamoBlock(props.noOcclusion().lightLevel(state -> state.getValue(StirlingDynamoBlock.LIT) ? 13 : 0))
+    );
+
+    public static final DeferredBlock<Block> PULVERIZER = registerBlock(
+            "pulverizer",
+            props -> new PulverizerBlock(props.lightLevel(state -> state.getValue(PulverizerBlock.LIT) ? 13 : 0))
     );
 
     // Metal Ores

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "thermal:block/machines/machine_top",
+    "bottom": "thermal:block/machines/machine_bottom",
+    "side": "thermal:block/machines/machine_side",
+    "front": "thermal:block/machines/machine_pulverizer_active"
+  }
+}

@@ -18,6 +18,7 @@ public final class ModCreativeTabs {
     private static final Set<String> EXPANSION_ITEMS = Set.of(
             "machine_frame",
             "redstone_furnace",
+            "pulverizer",
             "stirling_dynamo",
             "rf_coil",
             "redstone_servo"

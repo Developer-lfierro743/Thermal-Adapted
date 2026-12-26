@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "LFL",
+    "GCG"
+  ],
+  "key": {
+    "P": "minecraft:piston",
+    "L": "minecraft:flint",
+    "F": "thermal_adapted:machine_frame",
+    "G": "thermal_adapted:copper_gear",
+    "C": "thermal_adapted:rf_coil"
+  },
+  "result": {
+    "id": "thermal_adapted:pulverizer",
+    "count": 1
+  }
+}

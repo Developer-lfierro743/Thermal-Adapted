@@ -1,6 +1,8 @@
 package dev.lfierro.thermaladapted.client;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
+import dev.lfierro.thermaladapted.client.screen.EnergyCellScreen;
+import dev.lfierro.thermaladapted.client.screen.PulverizerScreen;
 import dev.lfierro.thermaladapted.client.screen.RedstoneFurnaceScreen;
 import dev.lfierro.thermaladapted.client.screen.StirlingDynamoScreen;
 import dev.lfierro.thermaladapted.registry.ModMenuTypes;
@@ -13,7 +15,9 @@ public final class ClientScreens {
 
     static {
         MENU_SCREENS.registerScreen(ModMenuTypes.REDSTONE_FURNACE, RedstoneFurnaceScreen::new);
+        MENU_SCREENS.registerScreen(ModMenuTypes.PULVERIZER, PulverizerScreen::new);
         MENU_SCREENS.registerScreen(ModMenuTypes.STIRLING_DYNAMO, StirlingDynamoScreen::new);
+        MENU_SCREENS.registerScreen(ModMenuTypes.ENERGY_CELL, EnergyCellScreen::new);
     }
 
     public static void register(IEventBus modEventBus) {

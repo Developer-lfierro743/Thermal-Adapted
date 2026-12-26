@@ -73,5 +73,6 @@
   "item.thermal_adapted.sapphire_gear": "Sapphire Gear",
   "itemGroup.thermal_adapted.foundation": "Thermal Foundation",
   "itemGroup.thermal_adapted.expansion": "Thermal Expansion",
-  "block.thermal_adapted.stirling_dynamo": "Stirling Dynamo"
+  "block.thermal_adapted.stirling_dynamo": "Stirling Dynamo",
+  "block.thermal_adapted.pulverizer": "Pulverizer"
 }

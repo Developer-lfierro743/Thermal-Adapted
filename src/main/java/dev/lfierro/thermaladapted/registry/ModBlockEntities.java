@@ -1,6 +1,8 @@
 package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
+import dev.lfierro.thermaladapted.block.entity.EnergyCellBlockEntity;
+import dev.lfierro.thermaladapted.block.entity.PulverizerBlockEntity;
 import dev.lfierro.thermaladapted.block.entity.RedstoneFurnaceBlockEntity;
 import dev.lfierro.thermaladapted.block.entity.StirlingDynamoBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -18,13 +20,23 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("redstone_furnace", () ->
                     new BlockEntityType<>(RedstoneFurnaceBlockEntity::new, ModBlocks.REDSTONE_FURNACE.get()));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PulverizerBlockEntity>> PULVERIZER =
+            BLOCK_ENTITIES.register("pulverizer", () ->
+                    new BlockEntityType<>(PulverizerBlockEntity::new, ModBlocks.PULVERIZER.get()));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StirlingDynamoBlockEntity>> STIRLING_DYNAMO =
             BLOCK_ENTITIES.register("stirling_dynamo", () ->
                     new BlockEntityType<>(StirlingDynamoBlockEntity::new, ModBlocks.STIRLING_DYNAMO.get()));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyCellBlockEntity>> ENERGY_CELL =
+            BLOCK_ENTITIES.register("energy_cell", () ->
+                    new BlockEntityType<>(EnergyCellBlockEntity::new, ModBlocks.ENERGY_CELL.get(), ModBlocks.CREATIVE_ENERGY_CELL.get()));
+
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, REDSTONE_FURNACE.get(), (be, side) -> be.getEnergyHandler());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, PULVERIZER.get(), (be, side) -> be.getEnergyHandler());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, STIRLING_DYNAMO.get(), (be, side) -> be.getEnergyHandler());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ENERGY_CELL.get(), (be, side) -> be.getEnergyHandler());
     }
 
     private ModBlockEntities() {}

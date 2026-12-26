@@ -19,6 +19,7 @@ public final class ModItems {
     // Machines & Frames
     public static final DeferredItem<BlockItem> MACHINE_FRAME = ITEMS.registerSimpleBlockItem("machine_frame", ModBlocks.MACHINE_FRAME);
     public static final DeferredItem<BlockItem> REDSTONE_FURNACE = ITEMS.registerSimpleBlockItem("redstone_furnace", ModBlocks.REDSTONE_FURNACE);
+    public static final DeferredItem<BlockItem> PULVERIZER = ITEMS.registerSimpleBlockItem("pulverizer", ModBlocks.PULVERIZER);
     public static final DeferredItem<BlockItem> STIRLING_DYNAMO = ITEMS.registerSimpleBlockItem("stirling_dynamo", ModBlocks.STIRLING_DYNAMO);
 
     // Metal Ores
