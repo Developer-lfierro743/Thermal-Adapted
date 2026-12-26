@@ -1,6 +1,7 @@
 package dev.lfierro.thermaladapted;
 
 import dev.lfierro.thermaladapted.assets.ExternalAssetPackRegistrar;
+import dev.lfierro.thermaladapted.registry.ModBlockEntities;
 import dev.lfierro.thermaladapted.registry.ModBlocks;
 import dev.lfierro.thermaladapted.registry.ModCreativeTabs;
 import dev.lfierro.thermaladapted.registry.ModItems;
@@ -17,8 +18,10 @@ public final class ThermalAdapted {
     public ThermalAdapted(IEventBus modEventBus) {
         LOGGER.info("Thermal Adapted initializing (Clean-room BYOJ mode, unaffiliated with TeamCoFH).");
         ModBlocks.BLOCKS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.CREATIVE_TABS.register(modEventBus);
+        modEventBus.addListener(ModBlockEntities::registerCapabilities);
         modEventBus.addListener(ExternalAssetPackRegistrar::onAddPackFinders);
     }
 }

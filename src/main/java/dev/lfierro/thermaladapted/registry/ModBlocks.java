@@ -2,6 +2,7 @@ package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
 import dev.lfierro.thermaladapted.block.MachineFrameBlock;
+import dev.lfierro.thermaladapted.block.RedstoneFurnaceBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -10,19 +11,30 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.function.Function;
+
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(ThermalAdapted.MOD_ID);
 
-    public static final DeferredBlock<Block> MACHINE_FRAME = registerBlock("machine_frame");
-    public static final DeferredBlock<Block> REDSTONE_FURNACE = registerBlock("redstone_furnace");
+    public static final DeferredBlock<Block> MACHINE_FRAME = registerBlock(
+            "machine_frame",
+            props -> new MachineFrameBlock(props.noOcclusion())
+    );
 
-    private static DeferredBlock<Block> registerBlock(String name) {
+    public static final DeferredBlock<Block> REDSTONE_FURNACE = registerBlock(
+            "redstone_furnace",
+            props -> new RedstoneFurnaceBlock(
+                    props.lightLevel(state -> state.getValue(RedstoneFurnaceBlock.LIT) ? 13 : 0)
+            )
+    );
+
+    private static DeferredBlock<Block> registerBlock(String name, Function<BlockBehaviour.Properties, Block> factory) {
         ResourceKey<Block> key = ResourceKey.create(
                 Registries.BLOCK,
                 Identifier.fromNamespaceAndPath(ThermalAdapted.MOD_ID, name)
         );
-        return BLOCKS.register(name, () -> new MachineFrameBlock(
+        return BLOCKS.register(name, () -> factory.apply(
                 BlockBehaviour.Properties.of()
                         .setId(key)
                         .strength(3.5f, 6.0f)
