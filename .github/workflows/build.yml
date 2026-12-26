@@ -43,7 +43,7 @@ jobs:
           fi
           if [ -n "$NF_JAR" ]; then
             javap -cp "$NF_JAR" 'net.neoforged.neoforge.client.registries.DependentDeferredRegister$MenuScreen' || true
-            jar tf "$NF_JAR" | grep -iE 'ClientDeferredRegister|DeferredRegister' || true
+            javap -cp "$NF_JAR" net.neoforged.neoforge.registries.DeferredRegister || true; javap -cp "$MC_JAR" net.minecraft.client.gui.screens.MenuScreens || true
           fi
 
       - name: Upload built JAR artifact
