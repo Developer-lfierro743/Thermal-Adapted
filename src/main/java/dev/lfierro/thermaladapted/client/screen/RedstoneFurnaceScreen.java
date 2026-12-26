@@ -60,7 +60,7 @@ public class RedstoneFurnaceScreen extends AbstractContainerScreen<RedstoneFurna
         if (progress > 0) {
             int filledW = Math.min(arrowW, (int) ((long) progress * arrowW / total));
             if (filledW > 0) {
-                graphics.blit(GuiPipeline.TEXTURED, PROGRESS_TEX, arrowX, arrowY, 32.0f, 0.0f, filledW, arrowH, 64, 16);
+                graphics.blit(GuiPipeline.TEXTURED, PROGRESS_TEX, arrowX, arrowY, 24.0f, 0.0f, filledW, arrowH, 64, 16);
             }
         }
     }
