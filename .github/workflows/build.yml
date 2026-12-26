@@ -42,8 +42,8 @@ jobs:
             javap -cp "$MC_JAR" net.minecraft.client.gui.GuiGraphicsExtractor || true
           fi
           if [ -n "$NF_JAR" ]; then
-            javap -cp "$NF_JAR" 'net.neoforged.neoforge.client.registries.DependentDeferredRegister$MenuScreen' || true
-            javap -cp "$NF_JAR" net.neoforged.neoforge.registries.DeferredRegister || true; javap -cp "$MC_JAR" net.minecraft.client.gui.screens.MenuScreens || true
+            javap -cp "$NF_JAR" net.neoforged.neoforge.client.registries.DependentDeferredRegister || true; javap -cp "$NF_JAR" net.neoforged.neoforge.client.registries.NeoForgeClientRegistries || true
+            javap -cp "$NF_JAR" net.neoforged.neoforge.client.registries.DependentDeferredRegister || true; javap -cp "$NF_JAR" net.neoforged.neoforge.client.registries.NeoForgeClientRegistries || true
           fi
 
       - name: Upload built JAR artifact
