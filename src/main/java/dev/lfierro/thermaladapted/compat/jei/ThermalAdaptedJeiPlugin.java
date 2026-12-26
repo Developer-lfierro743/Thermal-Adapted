@@ -47,7 +47,7 @@ public class ThermalAdaptedJeiPlugin implements IModPlugin {
             case BLASTING -> RecipeTypes.BLASTING;
             case SMOKING -> RecipeTypes.SMOKING;
             case CRAFTING -> RecipeTypes.CRAFTING;
-            case FUEL -> RecipeTypes.FUELING;
+            case FUEL -> RecipeTypes.SMELTING;
         };
     }
 }
