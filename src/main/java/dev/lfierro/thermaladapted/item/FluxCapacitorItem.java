@@ -42,7 +42,7 @@ public class FluxCapacitorItem extends Item {
 
     @Override
     public int getBarColor(ItemStack stack) {
-        float ratio = Mth.clamp((float) getStoredRf(stack) / CAPACITY_RF, 0.0f, 1.0f);
+        float ratio = Math.clamp((float) getStoredRf(stack) / CAPACITY_RF, 0.0f, 1.0f);
         return Mth.hsvToRgb(ratio * 0.05f, 1.0f, 1.0f);
     }
 

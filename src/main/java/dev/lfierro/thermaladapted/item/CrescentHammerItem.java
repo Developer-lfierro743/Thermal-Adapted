@@ -39,13 +39,13 @@ public class CrescentHammerItem extends Item {
             } else if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                 Direction next = state.getValue(BlockStateProperties.HORIZONTAL_FACING).getClockWise();
                 level.setBlock(pos, state.setValue(BlockStateProperties.HORIZONTAL_FACING, next), Block.UPDATE_ALL);
-                level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, 1.5f);
+                level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.4f, 1.5f);
             } else if (state.hasProperty(BlockStateProperties.FACING)) {
                 Direction current = state.getValue(BlockStateProperties.FACING);
                 Direction[] dirs = Direction.values();
                 Direction next = dirs[(current.ordinal() + 1) % dirs.length];
                 level.setBlock(pos, state.setValue(BlockStateProperties.FACING, next), Block.UPDATE_ALL);
-                level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, 1.5f);
+                level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.4f, 1.5f);
             }
         }
         return InteractionResult.SUCCESS;
