@@ -24,21 +24,25 @@ public final class ExternalAssetLoader {
             "thermal_foundation",
             "thermal_expansion",
             "thermal_innovation",
-            "thermal_dynamics"
+            "thermal_dynamics",
+            "thermal_cultivation",
+            "thermal_integration",
+            "thermal_locomotion"
     );
 
     public record MountedJar(Path path, String matchedId, int assetCount) {}
 
     public static List<MountedJar> scanAndValidate() {
         List<MountedJar> mounted = new ArrayList<>();
+        Set<String> mountedIds = new HashSet<>();
         try {
             Files.createDirectories(ASSETS_DIR);
             Files.createDirectories(EXTRACTED_DIR);
 
             try (DirectoryStream<Path> stream = Files.newDirectoryStream(ASSETS_DIR, "*.jar")) {
                 for (Path jar : stream) {
-                    mountJarIfMatching(jar, mounted);
-                    extractAndMountNestedJars(jar, mounted);
+                    mountJarIfMatching(jar, mounted, mountedIds);
+                    extractAndMountNestedJars(jar, mounted, mountedIds);
                 }
             }
         } catch (IOException e) {
@@ -51,23 +55,24 @@ public final class ExternalAssetLoader {
         return mounted;
     }
 
-    private static void mountJarIfMatching(Path jar, List<MountedJar> mounted) throws IOException {
+    private static void mountJarIfMatching(Path jar, List<MountedJar> mounted, Set<String> mountedIds) throws IOException {
         String name = jar.getFileName().toString().toLowerCase(Locale.ROOT);
         String match = KNOWN_PREFIXES.stream()
                 .filter(name::contains)
                 .findFirst()
                 .orElse(null);
 
-        if (match == null) return;
+        if (match == null || mountedIds.contains(match)) return;
 
         int assets = countAssetEntries(jar);
         if (assets > 0) {
+            mountedIds.add(match);
             mounted.add(new MountedJar(jar, match, assets));
             LOGGER.info("BYOJ mounted {} ({} asset entries) from {}", match, assets, jar.getFileName());
         }
     }
 
-    private static void extractAndMountNestedJars(Path outerJar, List<MountedJar> mounted) throws IOException {
+    private static void extractAndMountNestedJars(Path outerJar, List<MountedJar> mounted, Set<String> mountedIds) throws IOException {
         try (ZipFile zip = new ZipFile(outerJar.toFile())) {
             var entries = zip.entries();
             while (entries.hasMoreElements()) {
@@ -79,7 +84,7 @@ public final class ExternalAssetLoader {
                     try (InputStream in = zip.getInputStream(entry)) {
                         Files.copy(in, extractedPath, StandardCopyOption.REPLACE_EXISTING);
                     }
-                    mountJarIfMatching(extractedPath, mounted);
+                    mountJarIfMatching(extractedPath, mounted, mountedIds);
                 }
             }
         }
