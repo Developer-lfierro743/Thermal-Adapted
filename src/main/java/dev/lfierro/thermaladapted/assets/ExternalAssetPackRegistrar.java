@@ -8,6 +8,8 @@ import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.PackMetadataResources;
+import java.util.stream.Stream;
 import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import org.slf4j.Logger;
@@ -45,7 +47,19 @@ public final class ExternalAssetPackRegistrar {
                         Optional.empty()
                 );
 
-                Pack.ResourcesSupplier supplier = new FilePackResources.FileResourcesSupplier(jarPath);
+                Pack.ResourcesSupplier delegateSupplier = new FilePackResources.FileResourcesSupplier(jarPath);
+                Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier() {
+                    @Override
+                    public PackMetadataResources openMetadata(PackLocationInfo packLocationInfo) {
+                        return delegateSupplier.openMetadata(packLocationInfo);
+                    }
+
+                    @Override
+                    public Stream<PackResources> openResources(PackLocationInfo packLocationInfo, Pack.Metadata metadata) {
+                        return delegateSupplier.openResources(packLocationInfo, metadata)
+                                .map(ByojAliasingPackResources::new);
+                    }
+                };
                 PackSelectionConfig selection = new PackSelectionConfig(true, Pack.Position.TOP, false);
                 Pack pack = Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES, selection);
 
