@@ -28,14 +28,14 @@ jobs:
       - name: Build mod JAR (clean-room, no external assets)
         run: gradle build --no-daemon
 
-      - name: Inspect 26.4.1 vanilla ore worldgen JSON
+      - name: Inspect 26.4.1 worldgen paths
         run: |
-          MC_JAR=$(find build /home/runner/.gradle -name '*.jar' 2>/dev/null | xargs -r grep -l 'data/minecraft/worldgen/configured_feature/ore_copper.json' 2>/dev/null | head -n 1 || true)
-          echo "MC_JAR=$MC_JAR"
-          if [ -n "$MC_JAR" ]; then
-            unzip -p "$MC_JAR" data/minecraft/worldgen/configured_feature/ore_copper.json
-            echo "--- PLACED ---"
-            unzip -p "$MC_JAR" data/minecraft/worldgen/placed_feature/ore_copper.json
+          MC_JAR="build/moddev/artifacts/minecraft-patched-26.4.1.5-beta.jar"
+          jar tf "$MC_JAR" | grep 'worldgen/.*ore_copper' || true
+          CF=$(jar tf "$MC_JAR" | grep 'worldgen/.*ore_copper' | head -n 1 || true)
+          if [ -n "$CF" ]; then
+            echo "=== $CF ==="
+            unzip -p "$MC_JAR" "$CF"
           fi
 
       - name: Upload built JAR artifact
