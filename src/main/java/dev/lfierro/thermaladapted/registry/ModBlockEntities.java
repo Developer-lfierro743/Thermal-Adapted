@@ -2,6 +2,7 @@ package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
 import dev.lfierro.thermaladapted.block.entity.RedstoneFurnaceBlockEntity;
+import dev.lfierro.thermaladapted.block.entity.StirlingDynamoBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -17,12 +18,13 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("redstone_furnace", () ->
                     new BlockEntityType<>(RedstoneFurnaceBlockEntity::new, ModBlocks.REDSTONE_FURNACE.get()));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StirlingDynamoBlockEntity>> STIRLING_DYNAMO =
+            BLOCK_ENTITIES.register("stirling_dynamo", () ->
+                    new BlockEntityType<>(StirlingDynamoBlockEntity::new, ModBlocks.STIRLING_DYNAMO.get()));
+
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(
-                Capabilities.Energy.BLOCK,
-                REDSTONE_FURNACE.get(),
-                (be, side) -> be.getEnergyHandler()
-        );
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, REDSTONE_FURNACE.get(), (be, side) -> be.getEnergyHandler());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, STIRLING_DYNAMO.get(), (be, side) -> be.getEnergyHandler());
     }
 
     private ModBlockEntities() {}

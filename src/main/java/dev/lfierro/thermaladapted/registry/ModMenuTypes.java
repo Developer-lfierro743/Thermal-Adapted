@@ -2,6 +2,7 @@ package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
 import dev.lfierro.thermaladapted.menu.RedstoneFurnaceMenu;
+import dev.lfierro.thermaladapted.menu.StirlingDynamoMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -15,6 +16,10 @@ public final class ModMenuTypes {
     public static final DeferredHolder<MenuType<?>, MenuType<RedstoneFurnaceMenu>> REDSTONE_FURNACE =
             MENUS.register("redstone_furnace", () ->
                     new MenuType<>(RedstoneFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<StirlingDynamoMenu>> STIRLING_DYNAMO =
+            MENUS.register("stirling_dynamo", () ->
+                    new MenuType<>(StirlingDynamoMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     private ModMenuTypes() {}
 }
