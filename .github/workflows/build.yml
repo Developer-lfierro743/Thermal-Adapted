@@ -25,15 +25,26 @@ jobs:
         with:
           gradle-version: '9.8.0'
 
-      - name: Inspect Pack.ResourcesSupplier in built NeoForge/MC JAR
-        run: |
-          JAR=$(find build /home/runner/.gradle -name '*.jar' 2>/dev/null | xargs -r grep -l 'net/minecraft/server/packs/repository/Pack\$ResourcesSupplier.class' 2>/dev/null | head -n 1 || true)
-          echo "JAR=$JAR"
-          if [ -n "$JAR" ]; then
-            javap -cp "$JAR" 'net.minecraft.server.packs.repository.Pack$ResourcesSupplier' || true
-          fi
       - name: Build mod JAR (clean-room, no external assets)
         run: gradle build --no-daemon
+
+      - name: Inspect 26.4.1 GUI signatures on failure
+        if: failure()
+        run: |
+          MC_JAR=$(find build /home/runner/.gradle -name 'minecraft-client-patched-26.4.1*.jar' 2>/dev/null | head -n 1 || true)
+          NF_JAR=$(find build /home/runner/.gradle -name 'neoforge-26.4.1*-universal.jar' 2>/dev/null | head -n 1 || true)
+          echo "MC_JAR=$MC_JAR"
+          echo "NF_JAR=$NF_JAR"
+          if [ -n "$MC_JAR" ]; then
+            javap -cp "$MC_JAR" net.minecraft.world.inventory.Slot || true
+            javap -cp "$MC_JAR" 'net.minecraft.world.inventory.Slot$Section' || true
+            javap -cp "$MC_JAR" net.minecraft.client.gui.screens.inventory.AbstractContainerScreen || true
+            javap -cp "$MC_JAR" net.minecraft.client.gui.GuiGraphicsExtractor || true
+          fi
+          if [ -n "$NF_JAR" ]; then
+            jar tf "$NF_JAR" | grep -iE 'MenuScreen|RegisterScreens' || true
+            javap -cp "$NF_JAR" net.neoforged.neoforge.client.event.RegisterMenuScreensEvent 2>/dev/null || true
+          fi
 
       - name: Upload built JAR artifact
         uses: actions/upload-artifact@v4
