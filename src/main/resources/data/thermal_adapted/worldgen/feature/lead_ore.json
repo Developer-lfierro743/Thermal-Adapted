@@ -4,18 +4,14 @@
   "size": 8,
   "targets": [
     {
-      "state": {
-        "Name": "thermal_adapted:lead_ore"
-      },
+      "state": "thermal_adapted:lead_ore",
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:stone_ore_replaceables"
       }
     },
     {
-      "state": {
-        "Name": "thermal_adapted:deepslate_lead_ore"
-      },
+      "state": "thermal_adapted:deepslate_lead_ore",
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:deepslate_ore_replaceables"

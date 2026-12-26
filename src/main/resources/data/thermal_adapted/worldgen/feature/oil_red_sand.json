@@ -4,9 +4,7 @@
   "size": 24,
   "targets": [
     {
-      "state": {
-        "Name": "thermal_adapted:oil_red_sand"
-      },
+      "state": "thermal_adapted:oil_red_sand",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "minecraft:red_sand"

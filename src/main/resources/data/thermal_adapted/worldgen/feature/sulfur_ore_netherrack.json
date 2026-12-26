@@ -4,9 +4,7 @@
   "size": 10,
   "targets": [
     {
-      "state": {
-        "Name": "thermal_adapted:sulfur_ore_netherrack"
-      },
+      "state": "thermal_adapted:sulfur_ore_netherrack",
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:base_stone_nether"
