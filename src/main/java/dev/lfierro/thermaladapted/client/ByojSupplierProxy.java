@@ -2,8 +2,8 @@ package dev.lfierro.thermaladapted.client;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
-import net.minecraft.server.packs.Pack;
 import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.repository.Pack;
 
 public final class ByojSupplierProxy {
     private ByojSupplierProxy() {}
