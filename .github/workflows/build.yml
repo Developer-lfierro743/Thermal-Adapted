@@ -28,12 +28,14 @@ jobs:
       - name: Build mod JAR (clean-room, no external assets)
         run: gradle build --no-daemon
 
-      - name: Inspect AbstractFurnaceScreen & GuiPipeline
+      - name: Inspect 26.4.1 vanilla ore worldgen JSON
         run: |
-          MC_JAR=$(find build /home/runner/.gradle -name '*.jar' 2>/dev/null | xargs -r grep -l 'net/minecraft/world/inventory/Slot.class' 2>/dev/null | head -n 1 || true)
+          MC_JAR=$(find build /home/runner/.gradle -name '*.jar' 2>/dev/null | xargs -r grep -l 'data/minecraft/worldgen/configured_feature/ore_copper.json' 2>/dev/null | head -n 1 || true)
+          echo "MC_JAR=$MC_JAR"
           if [ -n "$MC_JAR" ]; then
-            javap -c -cp "$MC_JAR" net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen || true
-            javap -cp "$MC_JAR" net.minecraft.client.gui.GuiPipeline || true
+            unzip -p "$MC_JAR" data/minecraft/worldgen/configured_feature/ore_copper.json
+            echo "--- PLACED ---"
+            unzip -p "$MC_JAR" data/minecraft/worldgen/placed_feature/ore_copper.json
           fi
 
       - name: Upload built JAR artifact
