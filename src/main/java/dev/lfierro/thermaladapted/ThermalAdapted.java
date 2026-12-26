@@ -5,6 +5,7 @@ import dev.lfierro.thermaladapted.client.ClientScreens;
 import dev.lfierro.thermaladapted.registry.ModBlockEntities;
 import dev.lfierro.thermaladapted.registry.ModBlocks;
 import dev.lfierro.thermaladapted.registry.ModCreativeTabs;
+import dev.lfierro.thermaladapted.registry.ModDataComponents;
 import dev.lfierro.thermaladapted.registry.ModItems;
 import dev.lfierro.thermaladapted.registry.ModMenuTypes;
 import net.neoforged.api.distmarker.Dist;
@@ -21,6 +22,7 @@ public final class ThermalAdapted {
 
     public ThermalAdapted(IEventBus modEventBus) {
         LOGGER.info("Thermal Adapted initializing (Clean-room BYOJ mode, unaffiliated with TeamCoFH).");
+        ModDataComponents.DATA_COMPONENTS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModMenuTypes.MENUS.register(modEventBus);

@@ -21,7 +21,9 @@ public final class ModCreativeTabs {
             "pulverizer",
             "stirling_dynamo",
             "rf_coil",
-            "redstone_servo"
+            "redstone_servo",
+            "wrench",
+            "flux_capacitor"
     );
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> THERMAL_FOUNDATION_TAB =

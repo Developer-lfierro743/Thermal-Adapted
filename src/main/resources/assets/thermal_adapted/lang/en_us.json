@@ -74,5 +74,7 @@
   "itemGroup.thermal_adapted.foundation": "Thermal Foundation",
   "itemGroup.thermal_adapted.expansion": "Thermal Expansion",
   "block.thermal_adapted.stirling_dynamo": "Stirling Dynamo",
-  "block.thermal_adapted.pulverizer": "Pulverizer"
+  "block.thermal_adapted.pulverizer": "Pulverizer",
+  "item.thermal_adapted.wrench": "Crescent Hammer",
+  "item.thermal_adapted.flux_capacitor": "Flux Capacitor"
 }

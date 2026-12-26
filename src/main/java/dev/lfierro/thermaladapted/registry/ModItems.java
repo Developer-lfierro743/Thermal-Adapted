@@ -1,6 +1,8 @@
 package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
+import dev.lfierro.thermaladapted.item.CrescentHammerItem;
+import dev.lfierro.thermaladapted.item.FluxCapacitorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -52,6 +54,8 @@ public final class ModItems {
     // Core Components
     public static final DeferredItem<Item> RF_COIL = ITEMS.registerSimpleItem("rf_coil", Item.Properties::new);
     public static final DeferredItem<Item> REDSTONE_SERVO = registerSimple("redstone_servo");
+    public static final DeferredItem<Item> CRESCENT_HAMMER = ITEMS.registerItem("wrench", CrescentHammerItem::new);
+    public static final DeferredItem<Item> FLUX_CAPACITOR = ITEMS.registerItem("flux_capacitor", FluxCapacitorItem::new);
 
     // Vanilla Metal Gears
     public static final DeferredItem<Item> COPPER_GEAR = registerSimple("copper_gear");

@@ -1,6 +1,7 @@
 package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
+import dev.lfierro.thermaladapted.item.FluxCapacitorItem;
 import dev.lfierro.thermaladapted.block.entity.EnergyCellBlockEntity;
 import dev.lfierro.thermaladapted.block.entity.PulverizerBlockEntity;
 import dev.lfierro.thermaladapted.block.entity.RedstoneFurnaceBlockEntity;
@@ -37,6 +38,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, PULVERIZER.get(), (be, side) -> be.getEnergyHandler());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, STIRLING_DYNAMO.get(), (be, side) -> be.getEnergyHandler());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ENERGY_CELL.get(), (be, side) -> be.getEnergyHandler());
+        event.registerItem(Capabilities.Energy.ITEM, FluxCapacitorItem::createEnergyHandler, ModItems.FLUX_CAPACITOR.get());
     }
 
     private ModBlockEntities() {}

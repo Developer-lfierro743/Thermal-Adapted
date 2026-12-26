@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    " T ",
+    " I "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "T": "thermal_adapted:tin_gear"
+  },
+  "result": {
+    "id": "thermal_adapted:wrench",
+    "count": 1
+  }
+}

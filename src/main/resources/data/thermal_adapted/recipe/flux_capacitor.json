@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "LCL",
+    "RQR"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "L": "thermal_adapted:lead_ingot",
+    "C": "thermal_adapted:rf_coil",
+    "Q": "thermal_adapted:sulfur"
+  },
+  "result": {
+    "id": "thermal_adapted:flux_capacitor",
+    "count": 1
+  }
+}
