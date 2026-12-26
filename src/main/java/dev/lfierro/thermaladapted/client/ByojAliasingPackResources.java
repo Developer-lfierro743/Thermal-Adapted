@@ -60,7 +60,11 @@ public final class ByojAliasingPackResources implements PackResources {
 
     @Override
     public <T> @Nullable T getMetadataSection(MetadataSectionType<T> serializer) {
-        return delegate.getMetadataSection(serializer);
+        try {
+            return delegate.getMetadataSection(serializer);
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
     }
 
     @Override
