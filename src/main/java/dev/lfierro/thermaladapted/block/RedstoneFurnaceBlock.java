@@ -1,6 +1,5 @@
 package dev.lfierro.thermaladapted.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.lfierro.thermaladapted.block.entity.RedstoneFurnaceBlockEntity;
 import dev.lfierro.thermaladapted.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -13,16 +12,13 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -31,9 +27,8 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-public class RedstoneFurnaceBlock extends BaseEntityBlock {
-    public static final MapCodec<RedstoneFurnaceBlock> CODEC = BlockBehaviour.simpleCodec(RedstoneFurnaceBlock::new);
-    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
+public class RedstoneFurnaceBlock extends Block implements EntityBlock {
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public RedstoneFurnaceBlock(Properties properties) {
@@ -41,16 +36,6 @@ public class RedstoneFurnaceBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(LIT, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
     }
 
     @Override
@@ -98,8 +83,11 @@ public class RedstoneFurnaceBlock extends BaseEntityBlock {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide()) return null;
-        return createTickerHelper(type, ModBlockEntities.REDSTONE_FURNACE.get(), RedstoneFurnaceBlockEntity::serverTick);
+        if (level.isClientSide() || type != ModBlockEntities.REDSTONE_FURNACE.get()) {
+            return null;
+        }
+        return (BlockEntityTicker<T>) (BlockEntityTicker<RedstoneFurnaceBlockEntity>) RedstoneFurnaceBlockEntity::serverTick;
     }
 }
