@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -75,12 +76,13 @@ public class StirlingDynamoBlockEntity extends ThermalMachineBlockEntity {
         } else if (be.getEnergyStored() < CAPACITY_RF) {
             ItemStack fuel = be.items.get(0);
             if (!fuel.isEmpty()) {
-                int burnTicks = fuel.getBurnTime(RecipeType.SMELTING, serverLevel.fuelValues());
+                int burnTicks = fuel.getBurnTime(RecipeType.SMELTING, serverLevel.getServer().fuelValues());
                 if (burnTicks > 0) {
                     be.burnTimeTotal = burnTicks;
                     be.burnTimeRemaining = burnTicks;
                     isLit = true;
-                    ItemStack remainder = fuel.getCraftingRemainder();
+                    ItemStackTemplate remainderTemplate = fuel.getCraftingRemainder();
+                    ItemStack remainder = remainderTemplate != null ? remainderTemplate.create() : ItemStack.EMPTY;
                     fuel.shrink(1);
                     if (fuel.isEmpty() && !remainder.isEmpty()) {
                         be.items.set(0, remainder);
@@ -91,7 +93,6 @@ public class StirlingDynamoBlockEntity extends ThermalMachineBlockEntity {
             }
         }
 
-        // Output RF from the Dynamo's redstone coil face (FACING)
         be.pushEnergyOutCoilFace(serverLevel, pos, state.getValue(StirlingDynamoBlock.FACING));
 
         if (wasLit != isLit) {
