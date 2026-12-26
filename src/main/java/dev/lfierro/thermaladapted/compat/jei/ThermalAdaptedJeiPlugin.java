@@ -6,6 +6,7 @@ import dev.lfierro.thermaladapted.registry.ModBlocks;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import net.minecraft.resources.Identifier;
@@ -16,6 +17,11 @@ public class ThermalAdaptedJeiPlugin implements IModPlugin {
     private static final Identifier UID =
             Identifier.fromNamespaceAndPath(ThermalAdapted.MOD_ID, "jei_plugin");
 
+    static {
+        ThermalJeiRegistry.registerVanillaCatalyst(ModBlocks.REDSTONE_FURNACE, ThermalJeiRegistry.VanillaRecipeKind.SMELTING);
+        ThermalJeiRegistry.registerVanillaClickArea(RedstoneFurnaceScreen.class, 79, 34, 24, 16, ThermalJeiRegistry.VanillaRecipeKind.SMELTING);
+    }
+
     @Override
     public Identifier getPluginUid() {
         return UID;
@@ -23,18 +29,25 @@ public class ThermalAdaptedJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addCraftingStation(
-                RecipeTypes.SMELTING,
-                new ItemStack(ModBlocks.REDSTONE_FURNACE.get())
-        );
+        for (var entry : ThermalJeiRegistry.getCatalysts()) {
+            registration.addCraftingStation(resolveType(entry.kind()), new ItemStack(entry.item().get()));
+        }
     }
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-        registration.addRecipeClickArea(
-                RedstoneFurnaceScreen.class,
-                79, 34, 24, 16,
-                RecipeTypes.SMELTING
-        );
+        for (var area : ThermalJeiRegistry.getClickAreas()) {
+            registration.addRecipeClickArea(area.screenClass(), area.x(), area.y(), area.width(), area.height(), resolveType(area.kind()));
+        }
+    }
+
+    private static IRecipeType<?> resolveType(ThermalJeiRegistry.VanillaRecipeKind kind) {
+        return switch (kind) {
+            case SMELTING -> RecipeTypes.SMELTING;
+            case BLASTING -> RecipeTypes.BLASTING;
+            case SMOKING -> RecipeTypes.SMOKING;
+            case CRAFTING -> RecipeTypes.CRAFTING;
+            case FUEL -> RecipeTypes.FUELING;
+        };
     }
 }
