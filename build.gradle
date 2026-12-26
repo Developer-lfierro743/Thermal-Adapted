@@ -23,6 +23,14 @@ neoForge {
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'Jareds maven'
+        url = 'https://blamejared.com'
+    }
+}
+
+dependencies {
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:+"
 }
 
 tasks.withType(ProcessResources).configureEach {
