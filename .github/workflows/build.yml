@@ -30,8 +30,7 @@ jobs:
           JAR=$(find build /home/runner/.gradle -name '*.jar' 2>/dev/null | xargs -r grep -l 'net/minecraft/server/packs/repository/Pack\$ResourcesSupplier.class' 2>/dev/null | head -n 1 || true)
           echo "JAR=$JAR"
           if [ -n "$JAR" ]; then
-            unzip -p "$JAR" 'net/minecraft/server/packs/repository/Pack$ResourcesSupplier.class' > /tmp/ResourcesSupplier.class
-            javap -cp /tmp 'net.minecraft.server.packs.repository.Pack$ResourcesSupplier' || true
+            javap -cp "$JAR" 'net.minecraft.server.packs.repository.Pack$ResourcesSupplier' || true
           fi
       - name: Build mod JAR (clean-room, no external assets)
         run: gradle build --no-daemon
