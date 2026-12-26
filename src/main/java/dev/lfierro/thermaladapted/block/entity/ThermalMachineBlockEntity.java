@@ -14,6 +14,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -90,7 +91,7 @@ public abstract class ThermalMachineBlockEntity extends BaseContainerBlockEntity
         ItemStack stack = items.get(slotIndex);
         if (stack.isEmpty()) return;
 
-        EnergyHandler itemEnergy = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forHandlerIndex(this, slotIndex));
+        EnergyHandler itemEnergy = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forHandlerIndex(VanillaContainerWrapper.of(this), slotIndex));
         if (itemEnergy == null || itemEnergy.getAmountAsInt() <= 0) return;
 
         int toMove = Math.min(space, Math.min(maxTransfer, itemEnergy.getAmountAsInt()));
