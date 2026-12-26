@@ -3,9 +3,7 @@ package dev.lfierro.thermaladapted.block.entity;
 import dev.lfierro.thermaladapted.block.RedstoneFurnaceBlock;
 import dev.lfierro.thermaladapted.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.ContainerHelper;
@@ -24,8 +22,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.energy.EnergyStorage;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.Optional;
 
@@ -38,14 +39,11 @@ public class RedstoneFurnaceBlockEntity extends BaseContainerBlockEntity impleme
     private NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
     private int cookProgress = 0;
 
-    private final EnergyStorage energyStorage = new EnergyStorage(CAPACITY_RF, MAX_RECEIVE_RF, 0) {
+    private final SimpleEnergyHandler energyHandler = new SimpleEnergyHandler(CAPACITY_RF, MAX_RECEIVE_RF, CAPACITY_RF) {
         @Override
-        public int receiveEnergy(int toReceive, boolean simulate) {
-            int received = super.receiveEnergy(toReceive, simulate);
-            if (received > 0 && !simulate) {
-                setChanged();
-            }
-            return received;
+        protected void onEnergyChanged(int previousAmount) {
+            super.onEnergyChanged(previousAmount);
+            setChanged();
         }
     };
 
@@ -53,10 +51,10 @@ public class RedstoneFurnaceBlockEntity extends BaseContainerBlockEntity impleme
         @Override
         public int get(int index) {
             return switch (index) {
-                case 0 -> energyStorage.getEnergyStored() > 0 ? 1 : 0; // litTime
-                case 1 -> 1;                                            // litDuration
-                case 2 -> cookProgress;                                 // cookingProgress
-                case 3 -> COOK_TIME_TOTAL;                              // cookingTotalTime
+                case 0 -> energyHandler.getAmountAsInt() > 0 ? 1 : 0;
+                case 1 -> 1;
+                case 2 -> cookProgress;
+                case 3 -> COOK_TIME_TOTAL;
                 default -> 0;
             };
         }
@@ -74,12 +72,14 @@ public class RedstoneFurnaceBlockEntity extends BaseContainerBlockEntity impleme
 
     public RedstoneFurnaceBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.REDSTONE_FURNACE.get(), pos, state);
-        // Start with 20,000 RF pre-charged so you can test smelting immediately!
-        this.energyStorage.receiveEnergy(20_000, false);
+        try (Transaction tx = Transaction.openRoot()) {
+            this.energyHandler.insert(20_000, tx);
+            tx.commit();
+        }
     }
 
-    public EnergyStorage getEnergyStorage() {
-        return energyStorage;
+    public EnergyHandler getEnergyHandler() {
+        return energyHandler;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, RedstoneFurnaceBlockEntity be) {
@@ -89,13 +89,13 @@ public class RedstoneFurnaceBlockEntity extends BaseContainerBlockEntity impleme
         boolean isLit = false;
 
         ItemStack input = be.items.get(0);
-        if (!input.isEmpty() && be.energyStorage.getEnergyStored() >= RF_PER_TICK) {
+        if (!input.isEmpty() && be.energyHandler.getAmountAsInt() >= RF_PER_TICK) {
             SingleRecipeInput recipeInput = new SingleRecipeInput(input);
             Optional<RecipeHolder<SmeltingRecipe>> match = serverLevel.recipeAccess()
                     .getRecipeFor(RecipeType.SMELTING, recipeInput, serverLevel);
 
             if (match.isPresent()) {
-                ItemStack result = match.get().value().assemble(recipeInput, serverLevel.registryAccess());
+                ItemStack result = match.get().value().assemble(recipeInput);
                 if (be.canOutput(result)) {
                     isLit = true;
                     be.consumeEnergy(RF_PER_TICK);
@@ -125,10 +125,10 @@ public class RedstoneFurnaceBlockEntity extends BaseContainerBlockEntity impleme
     }
 
     private void consumeEnergy(int amount) {
-        // Internal extraction bypasses maxExtract=0
-        int current = energyStorage.getEnergyStored();
-        int next = Math.max(0, current - amount);
-        energyStorage.deserializeNBT(null, net.minecraft.nbt.IntTag.valueOf(next));
+        try (Transaction tx = Transaction.openRoot()) {
+            energyHandler.extract(amount, tx);
+            tx.commit();
+        }
     }
 
     private boolean canOutput(ItemStack result) {
@@ -176,21 +176,25 @@ public class RedstoneFurnaceBlockEntity extends BaseContainerBlockEntity impleme
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
         this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(tag, this.items, registries);
-        this.cookProgress = tag.getIntOr("CookProgress", 0);
-        if (tag.contains("Energy")) {
-            this.energyStorage.deserializeNBT(registries, tag.get("Energy"));
+        ContainerHelper.loadAllItems(input, this.items);
+        this.cookProgress = input.getIntOr("CookProgress", 0);
+        int savedEnergy = input.getIntOr("Energy", 0);
+        int current = this.energyHandler.getAmountAsInt();
+        try (Transaction tx = Transaction.openRoot()) {
+            if (current > 0) this.energyHandler.extract(current, tx);
+            if (savedEnergy > 0) this.energyHandler.insert(savedEnergy, tx);
+            tx.commit();
         }
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        ContainerHelper.saveAllItems(tag, this.items, registries);
-        tag.putInt("CookProgress", this.cookProgress);
-        tag.put("Energy", this.energyStorage.serializeNBT(registries));
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, this.items);
+        output.putInt("CookProgress", this.cookProgress);
+        output.putInt("Energy", this.energyHandler.getAmountAsInt());
     }
 }

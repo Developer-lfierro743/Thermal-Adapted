@@ -19,9 +19,9 @@ public final class ModBlockEntities {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
-                Capabilities.EnergyStorage.BLOCK,
+                Capabilities.Energy.BLOCK,
                 REDSTONE_FURNACE.get(),
-                (be, side) -> be.getEnergyStorage()
+                (be, side) -> be.getEnergyHandler()
         );
     }
 
