@@ -1,9 +1,11 @@
 package dev.lfierro.thermaladapted.compat.jei;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
+import dev.lfierro.thermaladapted.client.screen.InductionSmelterScreen;
 import dev.lfierro.thermaladapted.client.screen.PulverizerScreen;
 import dev.lfierro.thermaladapted.client.screen.RedstoneFurnaceScreen;
 import dev.lfierro.thermaladapted.recipe.PulverizerRecipes;
+import dev.lfierro.thermaladapted.recipe.SmelterRecipes;
 import dev.lfierro.thermaladapted.registry.ModBlocks;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -33,12 +35,17 @@ public class ThermalAdaptedJeiPlugin implements IModPlugin {
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
-        registration.addRecipeCategories(new PulverizerJeiCategory(registration.getJeiHelpers().getGuiHelper()));
+        var guiHelper = registration.getJeiHelpers().getGuiHelper();
+        registration.addRecipeCategories(
+                new PulverizerJeiCategory(guiHelper),
+                new SmelterJeiCategory(guiHelper)
+        );
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(PulverizerJeiCategory.RECIPE_TYPE, PulverizerRecipes.getAll());
+        registration.addRecipes(SmelterJeiCategory.RECIPE_TYPE, SmelterRecipes.getAll());
     }
 
     @Override
@@ -47,6 +54,7 @@ public class ThermalAdaptedJeiPlugin implements IModPlugin {
             registration.addCraftingStation(resolveType(entry.kind()), new ItemStack(entry.item().get()));
         }
         registration.addCraftingStation(PulverizerJeiCategory.RECIPE_TYPE, new ItemStack(ModBlocks.PULVERIZER.get()));
+        registration.addCraftingStation(SmelterJeiCategory.RECIPE_TYPE, new ItemStack(ModBlocks.INDUCTION_SMELTER.get()));
     }
 
     @Override
@@ -55,6 +63,7 @@ public class ThermalAdaptedJeiPlugin implements IModPlugin {
             registration.addRecipeClickArea(area.screenClass(), area.x(), area.y(), area.width(), area.height(), resolveType(area.kind()));
         }
         registration.addRecipeClickArea(PulverizerScreen.class, 72, 35, 24, 16, PulverizerJeiCategory.RECIPE_TYPE);
+        registration.addRecipeClickArea(InductionSmelterScreen.class, 96, 35, 24, 16, SmelterJeiCategory.RECIPE_TYPE);
     }
 
     private static IRecipeType<?> resolveType(ThermalJeiRegistry.VanillaRecipeKind kind) {

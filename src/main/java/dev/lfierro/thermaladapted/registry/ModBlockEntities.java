@@ -3,6 +3,7 @@ package dev.lfierro.thermaladapted.registry;
 import dev.lfierro.thermaladapted.ThermalAdapted;
 import dev.lfierro.thermaladapted.item.FluxCapacitorItem;
 import dev.lfierro.thermaladapted.block.entity.EnergyCellBlockEntity;
+import dev.lfierro.thermaladapted.block.entity.InductionSmelterBlockEntity;
 import dev.lfierro.thermaladapted.block.entity.PulverizerBlockEntity;
 import dev.lfierro.thermaladapted.block.entity.RedstoneFurnaceBlockEntity;
 import dev.lfierro.thermaladapted.block.entity.StirlingDynamoBlockEntity;
@@ -21,6 +22,10 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("redstone_furnace", () ->
                     new BlockEntityType<>(RedstoneFurnaceBlockEntity::new, ModBlocks.REDSTONE_FURNACE.get()));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InductionSmelterBlockEntity>> INDUCTION_SMELTER =
+            BLOCK_ENTITIES.register("smelter", () ->
+                    new BlockEntityType<>(InductionSmelterBlockEntity::new, ModBlocks.INDUCTION_SMELTER.get()));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PulverizerBlockEntity>> PULVERIZER =
             BLOCK_ENTITIES.register("pulverizer", () ->
                     new BlockEntityType<>(PulverizerBlockEntity::new, ModBlocks.PULVERIZER.get()));
@@ -36,6 +41,7 @@ public final class ModBlockEntities {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, REDSTONE_FURNACE.get(), (be, side) -> be.getEnergyHandler());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, PULVERIZER.get(), (be, side) -> be.getEnergyHandler());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, INDUCTION_SMELTER.get(), (be, side) -> be.getEnergyHandler());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, STIRLING_DYNAMO.get(), (be, side) -> be.getEnergyHandler());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ENERGY_CELL.get(), (be, side) -> be.getEnergyHandler());
         event.registerItem(Capabilities.Energy.ITEM, FluxCapacitorItem::createEnergyHandler, ModItems.FLUX_CAPACITOR.get());

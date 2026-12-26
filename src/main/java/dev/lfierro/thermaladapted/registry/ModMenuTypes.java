@@ -2,6 +2,7 @@ package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
 import dev.lfierro.thermaladapted.menu.EnergyCellMenu;
+import dev.lfierro.thermaladapted.menu.InductionSmelterMenu;
 import dev.lfierro.thermaladapted.menu.PulverizerMenu;
 import dev.lfierro.thermaladapted.menu.RedstoneFurnaceMenu;
 import dev.lfierro.thermaladapted.menu.StirlingDynamoMenu;
@@ -18,6 +19,10 @@ public final class ModMenuTypes {
     public static final DeferredHolder<MenuType<?>, MenuType<RedstoneFurnaceMenu>> REDSTONE_FURNACE =
             MENUS.register("redstone_furnace", () ->
                     new MenuType<>(RedstoneFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<InductionSmelterMenu>> INDUCTION_SMELTER =
+            MENUS.register("smelter", () ->
+                    new MenuType<>(InductionSmelterMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     public static final DeferredHolder<MenuType<?>, MenuType<PulverizerMenu>> PULVERIZER =
             MENUS.register("pulverizer", () ->

@@ -4,6 +4,7 @@ import dev.lfierro.thermaladapted.ThermalAdapted;
 import dev.lfierro.thermaladapted.block.MachineFrameBlock;
 import dev.lfierro.thermaladapted.block.EnergyCellBlock;
 import dev.lfierro.thermaladapted.block.EnergyCellBlock.CellTier;
+import dev.lfierro.thermaladapted.block.InductionSmelterBlock;
 import dev.lfierro.thermaladapted.block.PulverizerBlock;
 import dev.lfierro.thermaladapted.block.RedstoneFurnaceBlock;
 import dev.lfierro.thermaladapted.block.StirlingDynamoBlock;
@@ -41,6 +42,11 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> LAPIDARY_DYNAMO = registerDynamo(DynamoType.LAPIDARY);
     public static final DeferredBlock<Block> DISENCHANTMENT_DYNAMO = registerDynamo(DynamoType.DISENCHANTMENT);
     public static final DeferredBlock<Block> GOURMAND_DYNAMO = registerDynamo(DynamoType.GOURMAND);
+
+    public static final DeferredBlock<Block> INDUCTION_SMELTER = registerBlock(
+            "smelter",
+            props -> new InductionSmelterBlock(props.lightLevel(state -> state.getValue(InductionSmelterBlock.LIT) ? 13 : 0))
+    );
 
     public static final DeferredBlock<Block> PULVERIZER = registerBlock(
             "pulverizer",

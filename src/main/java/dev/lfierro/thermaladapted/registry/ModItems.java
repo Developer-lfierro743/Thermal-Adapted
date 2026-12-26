@@ -22,6 +22,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MACHINE_FRAME = ITEMS.registerSimpleBlockItem("machine_frame", ModBlocks.MACHINE_FRAME);
     public static final DeferredItem<BlockItem> REDSTONE_FURNACE = ITEMS.registerSimpleBlockItem("redstone_furnace", ModBlocks.REDSTONE_FURNACE);
     public static final DeferredItem<BlockItem> PULVERIZER = ITEMS.registerSimpleBlockItem("pulverizer", ModBlocks.PULVERIZER);
+    public static final DeferredItem<BlockItem> INDUCTION_SMELTER = ITEMS.registerSimpleBlockItem("smelter", ModBlocks.INDUCTION_SMELTER);
     public static final DeferredItem<BlockItem> STIRLING_DYNAMO = ITEMS.registerSimpleBlockItem("stirling_dynamo", ModBlocks.STIRLING_DYNAMO);
     public static final DeferredItem<BlockItem> MAGMATIC_DYNAMO = ITEMS.registerSimpleBlockItem("magmatic_dynamo", ModBlocks.MAGMATIC_DYNAMO);
     public static final DeferredItem<BlockItem> COMPRESSION_DYNAMO = ITEMS.registerSimpleBlockItem("compression_dynamo", ModBlocks.COMPRESSION_DYNAMO);
@@ -117,6 +118,8 @@ public final class ModItems {
     public static final DeferredItem<Item> NITER_DUST = registerSimple("niter_dust");
     public static final DeferredItem<Item> SULFUR = registerSimple("sulfur");
     public static final DeferredItem<Item> SULFUR_DUST = registerSimple("sulfur_dust");
+    public static final DeferredItem<Item> SLAG = registerSimple("slag");
+    public static final DeferredItem<Item> RICH_SLAG = registerSimple("rich_slag");
 
     public static final DeferredItem<Item> RUBY = registerSimple("ruby");
     public static final DeferredItem<Item> RUBY_DUST = registerSimple("ruby_dust");

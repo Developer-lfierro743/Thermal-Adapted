@@ -19,6 +19,7 @@ public final class ModCreativeTabs {
             "machine_frame",
             "redstone_furnace",
             "pulverizer",
+            "smelter",
             "stirling_dynamo",
             "magmatic_dynamo",
             "compression_dynamo",

@@ -86,5 +86,8 @@
   "block.thermal_adapted.numismatic_dynamo": "Numismatic Dynamo",
   "block.thermal_adapted.lapidary_dynamo": "Lapidary Dynamo",
   "block.thermal_adapted.disenchantment_dynamo": "Disenchantment Dynamo",
-  "block.thermal_adapted.gourmand_dynamo": "Gourmand Dynamo"
+  "block.thermal_adapted.gourmand_dynamo": "Gourmand Dynamo",
+  "block.thermal_adapted.smelter": "Induction Smelter",
+  "item.thermal_adapted.slag": "Slag",
+  "item.thermal_adapted.rich_slag": "Rich Slag"
 }

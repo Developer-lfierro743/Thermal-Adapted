@@ -35,6 +35,7 @@
     "thermal_adapted:numismatic_dynamo",
     "thermal_adapted:lapidary_dynamo",
     "thermal_adapted:disenchantment_dynamo",
-    "thermal_adapted:gourmand_dynamo"
+    "thermal_adapted:gourmand_dynamo",
+    "thermal_adapted:smelter"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "SFS",
+    "GCG"
+  ],
+  "key": {
+    "B": "minecraft:blast_furnace",
+    "S": "minecraft:sand",
+    "F": "thermal_adapted:machine_frame",
+    "G": "thermal_adapted:invar_gear",
+    "C": "thermal_adapted:rf_coil"
+  },
+  "result": {
+    "id": "thermal_adapted:smelter",
+    "count": 1
+  }
+}
