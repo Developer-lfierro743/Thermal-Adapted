@@ -1,6 +1,10 @@
 package dev.lfierro.thermaladapted.client;
 
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.resources.Identifier;
@@ -51,19 +55,36 @@ public final class ByojAliasingPackResources implements PackResources {
     @Override
     public void listResources(PackType type, String namespace, String path, ResourceOutput output) {
         delegate.listResources(type, namespace, path, output);
+
+        if (type == PackType.CLIENT_RESOURCES && "thermal".equals(namespace)) {
+            String prefix = path.endsWith("/") ? path : path + "/";
+            SPRITE_ALIASES.forEach((virtualPath, targetPath) -> {
+                if (virtualPath.startsWith(prefix)) {
+                    Identifier targetId = Identifier.fromNamespaceAndPath("thermal", targetPath);
+                    IoSupplier<InputStream> supplier = delegate.getResource(type, targetId);
+                    if (supplier != null) {
+                        output.accept(Identifier.fromNamespaceAndPath("thermal", virtualPath), supplier);
+                    }
+                }
+            });
+        }
     }
 
     @Override
     public Set<String> getNamespaces(PackType type) {
-        return delegate.getNamespaces(type);
+        Set<String> namespaces = new HashSet<>(delegate.getNamespaces(type));
+        if (type == PackType.CLIENT_RESOURCES) {
+            namespaces.add("thermal");
+        }
+        return Collections.unmodifiableSet(namespaces);
     }
 
     @Override
     public <T> @Nullable T getMetadataSection(MetadataSectionType<T> serializer) {
         try {
             return delegate.getMetadataSection(serializer);
-        } catch (java.io.IOException e) {
-            throw new java.io.UncheckedIOException(e);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
     }
 

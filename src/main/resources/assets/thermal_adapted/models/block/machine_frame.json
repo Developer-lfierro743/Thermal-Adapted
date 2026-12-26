@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "thermal:block/machine_frame"
+    "all": "thermal:block/item_buffer_side"
   }
 }
