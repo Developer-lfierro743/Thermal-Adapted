@@ -25,7 +25,7 @@ repositories {
     mavenCentral()
     maven {
         name = 'Jareds maven'
-        url = 'https://https://blamejared.com'
+        url = 'https://blamejared.com'
     }
 }
 
