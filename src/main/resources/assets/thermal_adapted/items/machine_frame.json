@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "thermal_adapted:block/machine_frame"
+    "model": "thermal_adapted:item/machine_frame"
   }
 }

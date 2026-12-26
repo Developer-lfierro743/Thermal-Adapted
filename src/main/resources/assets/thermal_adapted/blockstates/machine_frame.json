@@ -1,5 +1,7 @@
 {
   "variants": {
-    "": { "model": "thermal_adapted:block/machine_frame" }
+    "": {
+      "model": "thermal_adapted:block/machine_frame"
+    }
   }
 }

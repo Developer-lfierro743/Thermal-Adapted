@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thermal:item/flux_capacitor"
+    "layer0": "thermal:item/rf_coil"
   }
 }
