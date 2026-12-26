@@ -1,10 +1,10 @@
 package dev.lfierro.thermaladapted.registry;
 
 import dev.lfierro.thermaladapted.ThermalAdapted;
-import dev.lfierro.thermaladapted.block.MachineFrameBlock;
 import dev.lfierro.thermaladapted.block.EnergyCellBlock;
 import dev.lfierro.thermaladapted.block.EnergyCellBlock.CellTier;
 import dev.lfierro.thermaladapted.block.InductionSmelterBlock;
+import dev.lfierro.thermaladapted.block.MachineFrameBlock;
 import dev.lfierro.thermaladapted.block.PulverizerBlock;
 import dev.lfierro.thermaladapted.block.RedstoneFurnaceBlock;
 import dev.lfierro.thermaladapted.block.StirlingDynamoBlock;
@@ -23,6 +23,7 @@ public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(ThermalAdapted.MOD_ID);
 
+    // Frames & Machines
     public static final DeferredBlock<Block> MACHINE_FRAME = registerBlock(
             "machine_frame",
             props -> new MachineFrameBlock(props.noOcclusion())
@@ -35,6 +36,21 @@ public final class ModBlocks {
             )
     );
 
+    public static final DeferredBlock<Block> PULVERIZER = registerBlock(
+            "pulverizer",
+            props -> new PulverizerBlock(
+                    props.lightLevel(state -> state.getValue(PulverizerBlock.LIT) ? 13 : 0)
+            )
+    );
+
+    public static final DeferredBlock<Block> INDUCTION_SMELTER = registerBlock(
+            "smelter",
+            props -> new InductionSmelterBlock(
+                    props.lightLevel(state -> state.getValue(InductionSmelterBlock.LIT) ? 13 : 0)
+            )
+    );
+
+    // Dynamos
     public static final DeferredBlock<Block> STIRLING_DYNAMO = registerDynamo(DynamoType.STIRLING);
     public static final DeferredBlock<Block> MAGMATIC_DYNAMO = registerDynamo(DynamoType.MAGMATIC);
     public static final DeferredBlock<Block> COMPRESSION_DYNAMO = registerDynamo(DynamoType.COMPRESSION);
@@ -43,16 +59,7 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> DISENCHANTMENT_DYNAMO = registerDynamo(DynamoType.DISENCHANTMENT);
     public static final DeferredBlock<Block> GOURMAND_DYNAMO = registerDynamo(DynamoType.GOURMAND);
 
-    public static final DeferredBlock<Block> INDUCTION_SMELTER = registerBlock(
-            "smelter",
-            props -> new InductionSmelterBlock(props.lightLevel(state -> state.getValue(InductionSmelterBlock.LIT) ? 13 : 0))
-    );
-
-    public static final DeferredBlock<Block> PULVERIZER = registerBlock(
-            "pulverizer",
-            props -> new PulverizerBlock(props.lightLevel(state -> state.getValue(PulverizerBlock.LIT) ? 13 : 0))
-    );
-
+    // Redstone Flux Cells
     public static final DeferredBlock<Block> ENERGY_CELL = registerCell(CellTier.BASIC, 4);
     public static final DeferredBlock<Block> HARDENED_ENERGY_CELL = registerCell(CellTier.HARDENED, 5);
     public static final DeferredBlock<Block> REINFORCED_ENERGY_CELL = registerCell(CellTier.REINFORCED, 6);
