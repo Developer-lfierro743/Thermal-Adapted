@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "IGI",
+    "IRI"
+  ],
+  "key": {
+    "C": "thermal_adapted:rf_coil",
+    "I": "minecraft:iron_ingot",
+    "G": "thermal_adapted:iron_gear",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "thermal_adapted:stirling_dynamo",
+    "count": 1
+  }
+}

@@ -23,6 +23,7 @@
     "thermal_adapted:deepslate_sulfur_ore",
     "thermal_adapted:deepslate_ruby_ore",
     "thermal_adapted:deepslate_sapphire_ore",
-    "thermal_adapted:sulfur_ore_netherrack"
+    "thermal_adapted:sulfur_ore_netherrack",
+    "thermal_adapted:stirling_dynamo"
   ]
 }
