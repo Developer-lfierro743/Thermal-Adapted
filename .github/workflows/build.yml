@@ -28,12 +28,12 @@ jobs:
       - name: Build mod JAR (clean-room, no external assets)
         run: gradle build --no-daemon
 
-      - name: Inspect AbstractContainerScreen & GuiPipelines
+      - name: Inspect AbstractFurnaceScreen & GuiPipeline
         run: |
           MC_JAR=$(find build /home/runner/.gradle -name '*.jar' 2>/dev/null | xargs -r grep -l 'net/minecraft/world/inventory/Slot.class' 2>/dev/null | head -n 1 || true)
           if [ -n "$MC_JAR" ]; then
-            javap -cp "$MC_JAR" net.minecraft.client.gui.GuiPipelines || true
-            javap -c -cp "$MC_JAR" net.minecraft.client.gui.screens.inventory.AbstractContainerScreen | grep -A 35 'extractRenderState\|extractContents' || true
+            javap -c -cp "$MC_JAR" net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen || true
+            javap -cp "$MC_JAR" net.minecraft.client.gui.GuiPipeline || true
           fi
 
       - name: Upload built JAR artifact
