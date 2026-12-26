@@ -1,6 +1,7 @@
 package dev.lfierro.thermaladapted.block.entity;
 
 import dev.lfierro.thermaladapted.block.RedstoneFurnaceBlock;
+import dev.lfierro.thermaladapted.menu.RedstoneFurnaceMenu;
 import dev.lfierro.thermaladapted.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -12,7 +13,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.FurnaceMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -51,8 +51,8 @@ public class RedstoneFurnaceBlockEntity extends BaseContainerBlockEntity impleme
         @Override
         public int get(int index) {
             return switch (index) {
-                case 0 -> energyHandler.getAmountAsInt() > 0 ? 1 : 0;
-                case 1 -> 1;
+                case 0 -> energyHandler.getAmountAsInt();
+                case 1 -> CAPACITY_RF;
                 case 2 -> cookProgress;
                 case 3 -> COOK_TIME_TOTAL;
                 default -> 0;
@@ -167,7 +167,7 @@ public class RedstoneFurnaceBlockEntity extends BaseContainerBlockEntity impleme
 
     @Override
     protected AbstractContainerMenu createMenu(int containerId, Inventory playerInventory) {
-        return new FurnaceMenu(containerId, playerInventory, this, this.dataAccess);
+        return new RedstoneFurnaceMenu(containerId, playerInventory, this, this.dataAccess);
     }
 
     @Override
