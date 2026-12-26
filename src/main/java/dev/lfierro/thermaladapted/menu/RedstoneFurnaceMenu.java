@@ -26,10 +26,13 @@ public class RedstoneFurnaceMenu extends AbstractContainerMenu {
         this.container = container;
         this.data = data;
 
-        // Input slot (Thermal standard position)
+        // 0: Input slot
         this.addSlot(new Slot(container, 0, 53, 26, Slot.Section.INPUT));
 
-        // Output slot (take-only)
+        // 1: RF Capacitor / Battery discharge slot
+        this.addSlot(new Slot(container, 1, 8, 53, Slot.Section.FUEL));
+
+        // 2: Output slot (take-only)
         this.addSlot(new Slot(container, 2, 116, 35, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -37,14 +40,14 @@ public class RedstoneFurnaceMenu extends AbstractContainerMenu {
             }
         });
 
-        // Player inventory (3x9)
+        // 3..29: Player inventory (3x9)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
 
-        // Player hotbar (1x9)
+        // 30..38: Player hotbar (1x9)
         for (int col = 0; col < 9; col++) {
             this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
         }
@@ -81,22 +84,22 @@ public class RedstoneFurnaceMenu extends AbstractContainerMenu {
             ItemStack slotStack = slot.getItem();
             copied = slotStack.copy();
 
-            if (index == 1) {
-                if (!this.moveItemStackTo(slotStack, 2, 38, true)) {
+            if (index == 2) {
+                if (!this.moveItemStackTo(slotStack, 3, 39, true)) {
                     return ItemStack.EMPTY;
                 }
                 slot.onQuickCraft(slotStack, copied);
-            } else if (index == 0) {
-                if (!this.moveItemStackTo(slotStack, 2, 38, false)) {
+            } else if (index == 0 || index == 1) {
+                if (!this.moveItemStackTo(slotStack, 3, 39, false)) {
                     return ItemStack.EMPTY;
                 }
             } else {
                 if (!this.moveItemStackTo(slotStack, 0, 1, false)) {
-                    if (index < 29) {
-                        if (!this.moveItemStackTo(slotStack, 29, 38, false)) {
+                    if (index < 30) {
+                        if (!this.moveItemStackTo(slotStack, 30, 39, false)) {
                             return ItemStack.EMPTY;
                         }
-                    } else if (!this.moveItemStackTo(slotStack, 2, 29, false)) {
+                    } else if (!this.moveItemStackTo(slotStack, 3, 30, false)) {
                         return ItemStack.EMPTY;
                     }
                 }
