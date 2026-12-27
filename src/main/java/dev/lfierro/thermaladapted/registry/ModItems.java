@@ -23,6 +23,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> REDSTONE_FURNACE = ITEMS.registerSimpleBlockItem("redstone_furnace", ModBlocks.REDSTONE_FURNACE);
     public static final DeferredItem<BlockItem> PULVERIZER = ITEMS.registerSimpleBlockItem("pulverizer", ModBlocks.PULVERIZER);
     public static final DeferredItem<BlockItem> INDUCTION_SMELTER = ITEMS.registerSimpleBlockItem("smelter", ModBlocks.INDUCTION_SMELTER);
+
+    // Dynamos
     public static final DeferredItem<BlockItem> STIRLING_DYNAMO = ITEMS.registerSimpleBlockItem("stirling_dynamo", ModBlocks.STIRLING_DYNAMO);
     public static final DeferredItem<BlockItem> MAGMATIC_DYNAMO = ITEMS.registerSimpleBlockItem("magmatic_dynamo", ModBlocks.MAGMATIC_DYNAMO);
     public static final DeferredItem<BlockItem> COMPRESSION_DYNAMO = ITEMS.registerSimpleBlockItem("compression_dynamo", ModBlocks.COMPRESSION_DYNAMO);
@@ -30,6 +32,14 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LAPIDARY_DYNAMO = ITEMS.registerSimpleBlockItem("lapidary_dynamo", ModBlocks.LAPIDARY_DYNAMO);
     public static final DeferredItem<BlockItem> DISENCHANTMENT_DYNAMO = ITEMS.registerSimpleBlockItem("disenchantment_dynamo", ModBlocks.DISENCHANTMENT_DYNAMO);
     public static final DeferredItem<BlockItem> GOURMAND_DYNAMO = ITEMS.registerSimpleBlockItem("gourmand_dynamo", ModBlocks.GOURMAND_DYNAMO);
+
+    // Redstone Flux Cells
+    public static final DeferredItem<BlockItem> ENERGY_CELL = ITEMS.registerSimpleBlockItem("energy_cell", ModBlocks.ENERGY_CELL);
+    public static final DeferredItem<BlockItem> HARDENED_ENERGY_CELL = ITEMS.registerSimpleBlockItem("hardened_energy_cell", ModBlocks.HARDENED_ENERGY_CELL);
+    public static final DeferredItem<BlockItem> REINFORCED_ENERGY_CELL = ITEMS.registerSimpleBlockItem("reinforced_energy_cell", ModBlocks.REINFORCED_ENERGY_CELL);
+    public static final DeferredItem<BlockItem> SIGNALUM_ENERGY_CELL = ITEMS.registerSimpleBlockItem("signalum_energy_cell", ModBlocks.SIGNALUM_ENERGY_CELL);
+    public static final DeferredItem<BlockItem> RESONANT_ENERGY_CELL = ITEMS.registerSimpleBlockItem("resonant_energy_cell", ModBlocks.RESONANT_ENERGY_CELL);
+    public static final DeferredItem<BlockItem> CREATIVE_ENERGY_CELL = ITEMS.registerSimpleBlockItem("creative_energy_cell", ModBlocks.CREATIVE_ENERGY_CELL);
 
     // Metal Ores
     public static final DeferredItem<BlockItem> TIN_ORE = registerBlockItem("tin_ore", ModBlocks.TIN_ORE);
@@ -58,7 +68,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> OIL_SAND = registerBlockItem("oil_sand", ModBlocks.OIL_SAND);
     public static final DeferredItem<BlockItem> OIL_RED_SAND = registerBlockItem("oil_red_sand", ModBlocks.OIL_RED_SAND);
 
-    // Core Components
+    // Core Components & Tools
     public static final DeferredItem<Item> RF_COIL = ITEMS.registerSimpleItem("rf_coil", Item.Properties::new);
     public static final DeferredItem<Item> REDSTONE_SERVO = registerSimple("redstone_servo");
     public static final DeferredItem<Item> CRESCENT_HAMMER = ITEMS.registerItem("wrench", CrescentHammerItem::new);
@@ -92,7 +102,7 @@ public final class ModItems {
     public static final DeferredItem<Item> NICKEL_DUST = registerSimple("nickel_dust");
     public static final DeferredItem<Item> NICKEL_GEAR = registerSimple("nickel_gear");
 
-    // Starter Alloys
+    // Alloys
     public static final DeferredItem<Item> BRONZE_INGOT = registerSimple("bronze_ingot");
     public static final DeferredItem<Item> BRONZE_DUST = registerSimple("bronze_dust");
     public static final DeferredItem<Item> BRONZE_GEAR = registerSimple("bronze_gear");
@@ -109,35 +119,30 @@ public final class ModItems {
     public static final DeferredItem<Item> CONSTANTAN_DUST = registerSimple("constantan_dust");
     public static final DeferredItem<Item> CONSTANTAN_GEAR = registerSimple("constantan_gear");
 
-    // Minerals & Gems
+    // Minerals, Gems & Byproducts
     public static final DeferredItem<Item> APATITE = registerSimple("apatite");
     public static final DeferredItem<Item> APATITE_DUST = registerSimple("apatite_dust");
-    public static final DeferredItem<Item> CINNABAR = registerSimple("cinnabar");
-    public static final DeferredItem<Item> CINNABAR_DUST = registerSimple("cinnabar_dust");
-    public static final DeferredItem<Item> NITER = registerSimple("niter");
-    public static final DeferredItem<Item> NITER_DUST = registerSimple("niter_dust");
-    public static final DeferredItem<Item> SULFUR = registerSimple("sulfur");
-    public static final DeferredItem<Item> SULFUR_DUST = registerSimple("sulfur_dust");
-    public static final DeferredItem<Item> SLAG = registerSimple("slag");
-    public static final DeferredItem<Item> RICH_SLAG = registerSimple("rich_slag");
-
-    public static final DeferredItem<Item> RUBY = registerSimple("ruby");
-    public static final DeferredItem<Item> RUBY_DUST = registerSimple("ruby_dust");
-    public static final DeferredItem<Item> RUBY_GEAR = registerSimple("ruby_gear");
-
-    public static final DeferredItem<Item> SAPPHIRE = registerSimple("sapphire");
-    public static final DeferredItem<Item> SAPPHIRE_DUST = registerSimple("sapphire_dust");
-    public static final DeferredItem<Item> SAPPHIRE_GEAR = registerSimple("sapphire_gear");
-
-    private static DeferredItem<BlockItem> registerBlockItem(String name, DeferredBlock<?> block) {
-        return ITEMS.registerSimpleBlockItem(name, block);
-    }
-
-    private static DeferredItem<Item> registerSimple(String name) {
-        DeferredItem<Item> item = ITEMS.registerSimpleItem(name, Item.Properties::new);
-        SIMPLE_ITEMS.put(name, item);
-        return item;
-    }
-
-    private ModItems() {}
+public static final DeferredItem CINNABAR = registerSimple("cinnabar");
+public static final DeferredItem CINNABAR_DUST = registerSimple("cinnabar_dust");
+public static final DeferredItem NITER = registerSimple("niter");
+public static final DeferredItem NITER_DUST = registerSimple("niter_dust");
+public static final DeferredItem SULFUR = registerSimple("sulfur");
+public static final DeferredItem SULFUR_DUST = registerSimple("sulfur_dust");
+public static final DeferredItem SLAG = registerSimple("slag");
+public static final DeferredItem RICH_SLAG = registerSimple("rich_slag");
+public static final DeferredItem RUBY = registerSimple("ruby");
+public static final DeferredItem RUBY_DUST = registerSimple("ruby_dust");
+public static final DeferredItem RUBY_GEAR = registerSimple("ruby_gear");
+public static final DeferredItem SAPPHIRE = registerSimple("sapphire");
+public static final DeferredItem SAPPHIRE_DUST = registerSimple("sapphire_dust");
+public static final DeferredItem SAPPHIRE_GEAR = registerSimple("sapphire_gear");
+private static DeferredItem registerBlockItem(String name, DeferredBlock<?> block) {
+return ITEMS.registerSimpleBlockItem(name, block);
+}
+private static DeferredItem registerSimple(String name) {
+DeferredItem item = ITEMS.registerSimpleItem(name, Item.Properties::new);
+SIMPLE_ITEMS.put(name, item);
+return item;
+}
+private ModItems() {}
 }
